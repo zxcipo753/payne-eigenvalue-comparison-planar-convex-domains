@@ -1,0 +1,2278 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The second and fourth Payne comparisons on planar convex domains},pdfauthor={Peiwei Wu and Qian Peng}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}{n_{-}}
+\newcommand{\grad}{\nabla}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\arcsinh}{arsinh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.6em}
+\title{The second and fourth Payne comparisons\\on planar convex domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the third Dirichlet eigenvalue is strictly less than the
+second buckling eigenvalue, and the fifth strictly less than the fourth,
+on every bounded planar convex domain. Both ratios of buckling to
+Dirichlet eigenvalues are uniformly greater than one. The proofs are
+computer-assisted. In coordinates determined by a maximal ellipse, a
+finite cover by contact and membership conditions couples inner membrane
+trials to outer lower bounds on the clamped form. The latter retain
+transverse moments and give an upper bound on a negative index, rather
+than a trial approximation to the buckling eigenvalues. A strip estimate
+closes the unbounded aspect range. With the planar odd-index theorem of
+Levitin and Polterovich this proves Payne's comparison through index five
+on convex domains. We also prove the comparison at every index on planar
+ellipses and on concentric Euclidean shells, give a sixth-index result
+for elongated convex domains, and establish spectral and geometric
+criteria for nonconvex sets.
+\end{abstract}
+
+\section{Introduction and results}
+For a bounded nonempty open set $U\subset\R^d$, let $\lambda_j(U)$ and
+$\Lambda_j(U)$ be the successive min--max values of
+\begin{equation}\label{eq:quotients}
+ \frac{\|\grad v\|_2^2}{\|v\|_2^2},\quad v\in H^1_0(U),
+ \qquad
+ \frac{\|\Delta u\|_2^2}{\|\grad u\|_2^2},\quad u\in H^2_0(U),
+\end{equation}
+respectively. We count from one, with multiplicity. The spaces are
+closures of compactly supported smooth functions. In particular the
+second quotient is for buckling with clamped boundary conditions, not
+for a plate with $L^2$ mass. In this notation the shifted comparison
+associated with Payne's 1955 paper \cite{Payne} is
+\begin{equation}\label{eq:payne}
+                 \lambda_{k+1}(U)\le\Lambda_k(U),\qquad k\ge1.
+\end{equation}
+The shift is essential: Cauchy--Schwarz and min--max readily compare
+the two spectra at the \emph{same} index.
+
+Payne gave the first-index argument; Friedlander \cite{Friedlander}
+closed a gap in it in 2004. The 2021 all-index claim \cite{Liu}
+was withdrawn for an error in Lemma~4.2; see also Friedlander's
+comment \cite{Comment}. Levitin and Polterovich \cite{LP} proved
+\eqref{eq:payne} at every odd index in the plane. Their argument uses
+a skew form on a space of dimension $k$. At even $k$ the form need not
+have a kernel. The examples of Buoso and Lotoreichik \cite{BL} concern
+Riemannian manifolds, including flat cylinders, not bounded open subsets
+of Euclidean space.
+
+\begin{theorem}[Second comparison]\label{thm:second}
+Every bounded nonempty convex open set $\Omega\subset\R^2$ satisfies
+\[
+ \lambda_3(\Omega)<\Lambda_2(\Omega),\qquad
+ \inf_{\Omega}\frac{\Lambda_2(\Omega)}{\lambda_3(\Omega)}>1,
+\]
+where the infimum is over this entire class.
+\end{theorem}
+
+\begin{theorem}[Fourth comparison]\label{thm:fourth}
+For the same class,
+\[
+ \lambda_5(\Omega)<\Lambda_4(\Omega),\qquad
+ \inf_{\Omega}\frac{\Lambda_4(\Omega)}{\lambda_5(\Omega)}>1.
+\]
+\end{theorem}
+
+Neither result requires symmetry, a regular boundary, a polygonal
+description or an aspect bound. We do not evaluate the two infima or
+give numerical uniform margins.
+
+\begin{corollary}[Through index five]
+On every bounded nonempty planar convex open set, \eqref{eq:payne}
+holds for $1\le k\le5$, strictly for $k=2,4$. On any bounded connected
+planar open set with a corner as in \eqref{eq:corner}, the inequality is
+strict at \emph{every odd index}. In particular all five comparisons
+are strict on a planar convex domain whose boundary is not $C^1$.
+\end{corollary}
+
+The weak odd comparisons are those of \cite{LP}. Section~\ref{sec:odd}
+gives the argument and proves the additional strictness. One cannot
+replace all the weak signs by strict ones: on a disk equality holds
+at $k=1,3$.
+
+\begin{theorem}[Ellipses and shells]\label{thm:all}
+Inequality \eqref{eq:payne} holds for all $k\ge1$ on every open planar
+ellipse, and on every concentric shell
+$B_b\setminus\overline{B_a}\subset\R^d$, $0<a<b$, $d\ge2$.
+\end{theorem}
+
+Write $A(\Omega)$ for the ratio of major to minor semiaxis of the
+maximum-area inscribed ellipse of $\overline\Omega$ (the John aspect).
+Write $C(V)=\operatorname{int}\conv(\overline V)$ and let
+$R_V=(-\Delta_V+1)^{-1}$ denote the Dirichlet resolvent on ambient
+$L^2$, by restriction and zero extension. A normalization of an
+eigenvalue to one means dilation by the square root of that eigenvalue.
+
+\begin{theorem}[Extensions and the sixth comparison]\label{thm:extensions}
+All sets in the following statements are bounded, open, nonempty and
+planar. Small constants in different assertions may differ.
+\begin{enumerate}
+\item[(i)] For $k=2,4$ there are $\delta,\eta>0$ such that, if
+$U\subseteq C$ with $C$ convex, then
+\[
+ \min\left\{\frac{\lambda_1(U)}{\lambda_1(C)},
+             \frac{\Lambda_1(U)}{\Lambda_1(C)}\right\}\le 1+\delta
+ \quad\Longrightarrow\quad
+ \Lambda_k(U)\ge(1+\eta)\lambda_{k+1}(U).
+\]
+For $k=2$ the condition $\Lambda_2(U)\le(1+\delta)\Lambda_2(C)$
+alone also suffices. No connectivity of $U$ is assumed.
+\item[(ii)] Let $U$ be connected, $\lambda_1(U)=1$, $k=2,4$ and
+$R=100k$. For each $x\in U$ take the component $V$ of $U\cap B(x,R)$
+containing $x$. If $\dist(p,\partial C(V))\le\delta_k$ for every
+$p\in\partial V$ and every such $V$, then
+$\Lambda_k(U)\ge(1+\eta_k)\lambda_{k+1}(U)$, for some absolute
+$\delta_k,\eta_k>0$. On a $C^2$ domain it suffices, in original units,
+that $\sup_{\partial U}\kappa_-\le\delta_k\sqrt{\lambda_1(U)}/(20R^2)$,
+where curvature is positive on disks and $\kappa_-=\max(0,-\kappa)$.
+\item[(iii)] Let $U$ be connected. In common units with $\Lambda_2(U)=1$,
+suppose $\|R_U-R_D\|_{2\to2}\le\delta$ and each component $V$ of $D$
+with $\lambda_2(V)<1$ is convex. Then $\lambda_3(U)<1$ for an absolute
+$\delta>0$. In particular one may cut out a relatively closed subset
+of $\{R_U\ind_U\le\delta\}$ leaving such components. No nesting is
+needed in the resolvent condition.
+\item[(iv)] If $\Omega$ is convex and $A(\Omega)\ge5/2$, then
+$\lambda_7(\Omega)<\Lambda_6(\Omega)$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Structure of the proof.}
+Theorems~\ref{thm:second} and~\ref{thm:fourth} and part~(iv) of
+Theorem~\ref{thm:extensions} are computer-assisted. On a closed aspect
+interval we seek a threshold $t$ that works for a whole family of shapes.
+Inclusions give good upper bounds for the membrane; lower bounds for
+buckling require more information. We use the location as well as the
+length of enclosing vertical sections. The price of varying aspect is
+an explicit correction to the horizontal first derivative. This gives
+a finite test with no regularity assumption on the sections. Sections
+\ref{sec:strip}--\ref{sec:cover} give the proof, including the finite
+counts; Appendix~\ref{app:arithmetic} details their one-sided arithmetic.
+The finite computations use integer and rational operations and rigorously
+bounded binary rounding. Independent rational audits check key steps;
+they do not replace the cover. The analytic arguments are not formally
+verified.
+
+The ellipse proof also uses finite integer checks. It separates the
+Helmholtz equation, not the clamped eigenvalue problem. In contrast,
+the shell argument is a direct radial factorization. The last three
+sections and Appendix~\ref{app:projection} treat the nonconvex criteria.
+The general planar open-set problem and the unrestricted even comparisons
+from $k=6$ onward on the planar convex class remain open here.
+
+\section{Counting forms and the odd indices}\label{sec:odd}
+We suppress the set in norms and eigenvalues when unambiguous. Extension
+by zero and Plancherel give $\|D^2u\|^2=\|\Delta u\|^2$ on $H^2_0$.
+Poincar\'e's inequality and compact embedding on a containing box give
+the discrete min--max spectra in \eqref{eq:quotients}. Both decrease
+under inclusion and scale as inverse length squared. Put
+\[
+ q_t(v)=\|\grad v\|^2-t\|v\|^2,\qquad
+ b_t(u)=\|\Delta u\|^2-t\|\grad u\|^2.
+\]
+Their negative indices (maximal dimensions of strictly negative spaces)
+are $D(t)=\#\{j:\lambda_j<t\}$ and $B(t)=\#\{j:\Lambda_j<t\}$.
+For $t>0$,
+\begin{equation}\label{eq:residual}
+ b_t(u)=tq_t(u)+\|(-\Delta-t)u\|^2
+       =\sum_i q_t(\partial_i u).
+\end{equation}
+The residual is nonzero for $u\ne0$, since a global $L^2$ Helmholtz
+solution would have Fourier transform supported on a sphere. Thus
+$\lambda_k<\Lambda_k$ by using the first $k$ buckling modes at
+$t=\Lambda_k$. All shifted comparisons together are equivalent to
+$D(t)\ge B(t)+1$ whenever $B(t)>0$: take $k=B(t)$ in one direction
+and let $t\downarrow\Lambda_k$ in the other. It suffices to take $t$
+off both spectra. For a fixed strict comparison our certificates use
+\begin{equation}\label{eq:certificate}
+        D(t)\ge k+1,\qquad B(t)\le k-1
+        \quad\Longrightarrow\quad \lambda_{k+1}<t\le\Lambda_k.
+\end{equation}
+In particular a zero eigenvalue of the shifted clamped form causes no
+loss at the right endpoint.
+
+\subsection{Odd-dimensional skew forms}
+Here is the planar argument of \cite{LP} in the notation needed for
+equality. Suppose $\lambda_{k+1}\ge t=\Lambda_k$ and let $E$ be the
+complexification of the span of $k$ real first buckling modes. By
+\eqref{eq:residual} it is a maximal negative space for $q_t$.
+With $T=\partial_x+\ii\partial_y$, the \emph{bilinear} pairing
+$q_t^{\rm bil}(Tu,v)$ on $E$ is skew by integration by parts. For odd
+$k$ choose a nonzero vector $u$ in its radical. Then $Tu$ belongs to
+the Hermitian $q_t$-orthogonal complement of $E$, since $E$ is closed
+under conjugation. Plancherel gives $\|Tu\|=\|\grad u\|$ and
+$q_t(Tu)=b_t(u)\le0$. The complement is nonnegative, hence $f=Tu\ne0$
+is in the radical of $q_t$ on all of $H^1_0$. Consequently
+$\lambda_{k+1}=t$ and $f$ is a Dirichlet eigenfunction. By compact
+approximation of $u$ it satisfies
+\begin{equation}\label{eq:hol}
+             \int_U f g=0\qquad(g\in L^2(U)\text{ holomorphic}).
+\end{equation}
+Indeed $Tg=0$. More precisely the space of such eigenfunctions of the
+form $Tu$ is totally isotropic for bilinear $L^2$ pairing: if $f_1$ is
+another one, $H=(-\Delta-t)u$ is holomorphic since $TH=0$, and testing
+$(-\Delta-t)(zu)=zH-2f$ against $f_1$ gives $\int_U f_1 f=0$.
+Thus equality requires a multiple Dirichlet value.
+
+\subsection{A corner excludes the moment condition}
+Place a boundary point of a connected $U$ at zero. We require, after
+rotation, for some $r_0>0$,
+\begin{equation}\label{eq:corner}
+ \begin{gathered}
+ a(U\cap B_{r_0})\subset U\quad(0<a\le1),\qquad
+ \bigcup_{a>0}a(U\cap B_{r_0})=W=\{z\ne0:|\arg z|<\beta/2\},\\
+            0<\beta<2\pi,\qquad \beta\ne\pi .
+ \end{gathered}
+\end{equation}
+This permits a reentrant sector. A convex body with two distinct support
+lines at a point has such a tangent sector there. If every support line
+is unique, compactness makes the normal continuous, and convex graph
+charts are $C^1$.
+
+Suppose that a nonzero eigenfunction $f$ satisfies \eqref{eq:hol}.
+Lift it to $v(x,y,s)=f(x,y)\cosh(\sqrt t\,s)$ on $G=U\times\R$.
+It is harmonic in $G$, and compact localizations of its zero extension
+belong to $H^1_0(G)$. In three-dimensional balls define
+\[
+ H(r)=\int_{\partial B_r}|v|^2,\qquad I(r)=\int_{B_r}|\grad v|^2,
+ \qquad N(r)=rI(r)/H(r).
+\]
+Radial tests and differentiation on annuli give
+$I=\operatorname{Re}\int_{\partial B_r}\bar v\,\partial_r v$ and
+$H'=2H/r+2I$ almost everywhere. Hence $H/r^2$ is nondecreasing;
+it cannot vanish by unique continuation and connectivity.
+For a nonnegative smooth radial cutoff $\chi$ in $B_{r_0}$, the map
+$X\mapsto(1-\epsilon\chi(|X|))X$ sends $G$ into itself for small
+$\epsilon>0$. Transport by its inverse gives an admissible variation
+by compact approximation. Harmonicity minimizes the energy, so the
+right derivative gives
+\[
+ 0\le\int\big[-(\chi+r\chi')|\grad v|^2+2r\chi'|\partial_r v|^2\big].
+\]
+Approximate the indicator of a ball. Then
+$rI'\ge I+2r\int_{\partial B_r}|\partial_r v|^2$, whence
+\begin{equation}\label{eq:frequency}
+ N'\ge\frac{2r}{H}\int_{\partial B_r}|\partial_r v-Nv/r|^2.
+\end{equation}
+
+Fix $R_0<r_0$, $M=N(R_0)$, $\nu=N(0+)$ and $a_r^2=H(r)/r^2$.
+Integration gives $1\le a_{Rr}/a_r\le R^M$ for $1\le R\le R_0/r$.
+The fields $v(rX)/a_r$ have energy $RN(Rr)(a_{Rr}/a_r)^2$ in $B_R$
+and mass at least $\int_{1/2}^1 s^{2+2M}\dd s$ in the unit annulus
+of inner radius $1/2$. Extract a nonzero weak local $H^1$ and strong
+local $L^2$ limit. The lift factor tends locally to one, so this is a
+planar limit $f_*$ of $f_r(z)=f(rz)/a_r$. It is harmonic in $W$ by
+compact inclusion of its interior subsets, and zero outside $\overline W$.
+Integrating \eqref{eq:frequency} on rescaled annuli shows that the
+radial defect tends to zero there: the surface masses are bounded and
+the differences of frequencies tend to zero. Thus $f_*$ is homogeneous
+of degree $\nu$. Its angular traces vanish on the sides by the $H^1$
+extension, and the angular equation gives
+\[
+ f_*(\rho e^{\ii\theta})=c\rho^\nu\sin(\nu(\theta+\beta/2)),
+ \qquad \nu=m\pi/\beta,\quad m\in\N,\quad m\ge1,\quad c\ne0.
+\]
+Choose an integer $p>M+2$. The exterior pole $-r$ gives
+$\int_{\C} f_r(z)(1+z)^{-p}\dd x\dd y=0$ by \eqref{eq:hol}.
+The scaled pole stays separated from the support on bounded sets.
+For $1\le R\le R_0/(2r)$, integration in the lift variable yields
+$\int_{|z|<R}|f_r|^2\le (2R)^{-1}\int_{B_{2R}}|v(rX)/a_r|^2
+\le C R^{2+2M}$. The dyadic tails are therefore summable, of order
+$R^{2+M-p}$; beyond $R_0/(4r)$ use $O(r^{p-2}/a_r)=o(1)$ from
+$\|f\|_1$. The limiting integral must vanish. But its radial integral is
+\[
+ \int_0^\infty\frac{\rho^{\nu+1}\dd\rho}{(1+\rho e^{\ii\theta})^p}
+ =e^{-\ii(\nu+2)\theta}\mathrm B(\nu+2,p-\nu-2),
+\]
+by analytic continuation from positive coefficients to the slit plane.
+Up to a nonzero factor the remaining integral is
+\[
+ \int_0^\beta \sin(\nu s)e^{-\ii(\nu+2)s}\dd s
+ =-\frac{\nu}{4(\nu+1)}(1-e^{-2\ii\beta})\ne0.
+\]
+This contradiction proves the corner assertion.
+
+\section{The unbounded aspect range}\label{sec:strip}
+\begin{lemma}[Strip bound]\label{lem:slab}
+Let $b>0$, $z\in(\pi,2\pi)$ solve
+\[
+ b\tanh(b/2)=2,\qquad z\tan(z/2)=-2,
+ \qquad c=(b^2+z^2)/2.
+\]
+On a bounded open set in a planar strip of width $W$,
+\begin{equation}\label{eq:slab}
+ \|(-\Delta-m)u\|>c W^{-2}\|u\|\quad(m\in\R,\ 0\ne u\in H^2_0),
+ \qquad W^2\Lambda_1>2c>37.08.
+\end{equation}
+On rectangles of width one and length tending to infinity, every
+fixed buckling level tends to $2c$.
+\end{lemma}
+\begin{proof}
+On $I=(-1/2,1/2)$ minimize $\|(-\partial_y^2-a)v\|$ over real $a$
+and unit $v\in H^2_0(I)$. For fixed $v$ the best $a$ is $\|v'\|^2$.
+The identities
+\[
+ \operatorname{Re}\ip{(-\partial_y^2-a)v}{yv'+v/2}=\|v'\|^2,
+ \qquad \|yv'+v/2\|^2=\|yv'\|^2-\|v\|^2/4
+\]
+bound $v'$ along a minimizing sequence, hence also $a$ and $v''$.
+Compactness gives a minimum $C>0$, positive by Cauchy uniqueness.
+We can take one real parity. The equation is
+$(-\partial_y^2-a)^2v=C^2 v$. Put $p^2=a-C$, $q^2=a+C$ with $q>0$
+and $p$ nonnegative or positive imaginary. The two solutions for each
+parity are the cosines at $p,q$ or the sines divided by their frequencies,
+with the limiting convention at zero. The clamped determinant is
+\[
+ F(p)=F(q)=\alpha,\qquad F(s)=s\tan(s/2)\ \text{or}\ s\cot(s/2),
+\]
+respectively, when the endpoint values do not vanish. The even pair
+$p=\ii b,q=z$ supplies a test of residual $c$ at
+$a_*=(z^2-b^2)/2$, by integration by parts. Thus $C\le c<2\pi^2$.
+For precision, the lower endpoints
+$2.399357280515467$, $5.596772091567774$ with widths $10^{-15}$
+bracket the two roots. The signs follow by summing $e^b$ through
+degree 41 with geometric tail in $(b-2)e^b-b-2$, and sine and cosine
+through degree 42 with error $(z/2)^{43}/43!$ in each for
+$z\sin(z/2)+2\cos(z/2)$ (\file{verify_slab.py}). Monotonicity on
+the specified intervals gives uniqueness and the bounds on $2c$.
+
+If an endpoint value vanishes, both do, forcing
+$q^2-p^2\ge4\pi^2$. For $p=0$ the even equation requires $q\ge2\pi$
+and the odd one $q>2\pi$. These cases are impossible. Now vary $p^2$
+and solve locally for $q^2$; the derivative of $F(\sqrt w)$ at
+$w=q^2$ is nonzero by $q\pm\sin q>0$. Every such pair supplies a
+test with residual $(q^2-p^2)/2$ at its own shift. At the minimum
+$F'(p)/p=F'(q)/q$. The two formulas for $F'(s)/s$ at level $\alpha$ are
+\[
+ \tfrac12+(\alpha+\alpha^2/2)/s^2,\qquad
+ -\tfrac12+(\alpha-\alpha^2/2)/s^2 .
+\]
+Hence $\alpha=0,-2$ in the even case and $0,2$ in the odd case.
+For real positive $p$, distinct roots at level zero have squared
+spacing at least $4\pi^2$. Even roots at $-2$ occur singly in
+$((2j+1)\pi,(2j+2)\pi)$, $j\ge0$, and nonzero odd roots at $2$
+singly in $(2j\pi,(2j+1)\pi)$, $j\ge1$; the spacing again suffices.
+For $p=\ii b'$ the odd value is $b'\coth(b'/2)>2$. The even case
+forces $b'=b$, $q\ge z$. This proves $C=c$, with unique minimizing
+shift $a_*$ and one-dimensional kernel at equality.
+
+Scale to $W=1$ and Fourier transform parallel to the strip. By density
+the fibres are clamped, with shifts $m-\xi^2$; equality is possible
+only on a null set of frequencies. Integration proves the residual
+bound. With $m=c$ its square gives $b_{2c}(u)>0$. Conversely, multiply
+the minimizing profile by $e^{\ii bx}\chi(x/L)$ for a nonzero smooth
+cutoff in $(0,1)$. Since $c-b^2=a_*$, the quotient tends to $2c$.
+Use disjoint copies for any fixed index.
+\end{proof}
+
+\begin{lemma}[Convex limits]\label{lem:limits}
+Normalize the minimum width of planar convex domains to one. Up to
+translations and subsequences, either both indexed spectra converge to
+those of a nondegenerate convex limit, or for every fixed $j$,
+$\lambda_j\to\pi^2$ and $\Lambda_j\to2c$.
+\end{lemma}
+\begin{proof}
+For bounded diameters take a Hausdorff convergent subsequence of the
+closures in a fixed box. Width is continuous in the support function,
+so the limit has interior. About an interior point the nearby bodies
+lie between dilates of the limit of factors $1\pm o(1)$: divide the
+uniform support error by a positive inradius at that point. Inclusion
+and scaling give convergence. For diameter $L\to\infty$, put the
+diameter horizontally. The difference body of the closure contains the
+unit disk by its support function, hence there is a vertical chord of
+length one. Convex combinations of this chord and the diameter, with
+weight $L^{-1/2}$ on the latter, yield an inscribed rectangle of sides
+$1-L^{-1/2},\sqrt L$. Use its sine modes and Lemma~\ref{lem:slab},
+and the enclosing unit strip for the reverse bounds.
+\end{proof}
+
+\section{Polynomial tests on the inscribed ellipse}\label{sec:polynomial}
+We record both forms, since the clamped counterpart will be used in
+Theorem~\ref{thm:all}. On the disk $\D$ use area divided by $\pi$.
+For an ellipse of semiaxes $(X,1)$ put $a=X^{-2}$,
+$\mathcal A=-a\partial_x^2-\partial_y^2$ in disk coordinates, and
+$P(\theta)=a\cos^2\theta+\sin^2\theta$. For $n=p+q$, $m=p-q$,
+$p,q\ge0$, put
+\[
+ Z_{n,m}=\frac1{n!}\partial_{\bar z}^{p}\partial_z^q(|z|^2-1)^n,
+ \qquad d_{n,m}=Z_{n,m}-Z_{n+2,m}.
+\]
+Integration by parts gives orthogonality to lower degrees; using the
+leading term $\binom np z^p\bar z^q$ gives norm squared $1/(n+1)$.
+Angular frequency separates equal degrees. The boundary value is
+$e^{\ii m\theta}$, and differentiation gives
+$(\partial_x\pm\ii\partial_y)d_{n,m}=-2(n+2)Z_{n+1,m\pm1}$.
+For $j=1$ (Dirichlet) and $j=2$ (buckling), take layers $l\ge j$,
+$m=-(l-j),-(l-j)+2,\ldots,l-j$, with respective functions
+\[
+ d_{l-1,m},\qquad f_{l,m}=\frac{d_{l,m}}{2(l+2)}-\frac{d_{l-2,m}}{2l}.
+\]
+The two complex derivatives of $f_{l,m}$ equal $d_{l-1,m\pm1}$, so
+the second family is clamped. Its negative Laplacian is
+$2(l+1)Z_{l,m}$. This family is complete in $H^2_0(\D)$: the range
+of $-\Delta$ there is closed by the Hessian identity and its annihilator
+is precisely the $L^2$ harmonic space by testing on compact functions.
+The omitted polynomials $|m|=l$ span that space by harmonic expansion.
+
+Writing $F_l=\sum_m c_{l,m}e^{\ii m\theta}$, $F_l=0$ for $l<j$,
+and taking normalized circle integrals, the shifted forms become
+\begin{equation}\label{eq:layers}
+ \mathcal Q_j=4\sum_{l\ge j}(l+1)\int P^j|F_l|^2
+       -t\sum_{l\ge j}\frac1l\int P^{j-1}|F_l-F_{l-2}|^2 .
+\end{equation}
+For $j=1$ this follows from the two derivative identities. For $j=2$,
+$\mathcal A f_{l,m}$ is $2(l+1)$ times the degree $l$ polynomial with
+angular coefficients of $P e^{\ii m\theta}$. The degree $l$ coefficient
+of the field is $\tfrac12[(F_l-F_{l+2})/(l+2)+(F_l-F_{l-2})/l]$
+for $l\ge2$. Pairing gives the difference sum. These calculations
+first apply to finite expansions and then by continuity.
+
+For $j=1$ set $F_l=0$ from a cutoff $L_0$ on, retaining the final
+difference terms. For $j=2$ keep $l<M$ with $aM(M+2)>t$. Across each
+cut link bound the squared difference by twice the sum of the squared
+norms, and do likewise on the omitted side. The retained mass diagonal
+$1/l+1/(l+2)$ changes to $1/l+2/(l+2)$ at $l=M-2,M-1$ when present.
+The omitted contribution is at least
+\[
+ 4\sum_{l\ge M}(l+1)\left(a-\frac{t}{l(l+2)}\right)\int P|F_l|^2\ge0.
+\]
+Thus the two finite counts bound $D(t)$ from below and $B(t)$ from
+above, respectively. Frequencies split by parity of the layer and by
+reflection $m\leftrightarrow-m$. Only rational Fourier coefficients of
+$1,P,P^2$ are required for rational $X,t$.
+
+\section{A cover of convex bodies without symmetry}\label{sec:geometry}
+\subsection{Contact configurations}
+After a similarity let a maximum-area inscribed ellipse of
+$\overline\Omega$ have center zero and semiaxes $(A,1)$, $A\ge1$.
+Such an ellipse exists by compactness of the centers and positive
+semidefinite matrices mapping the disk into the body, allowing
+degenerate competitors. Write $K=\diag(A^{-1},1)\overline\Omega$.
+Its maximal ellipse is the unit disk. This affine change is only
+geometric: we restore $A$ in both spectral tests.
+
+\begin{lemma}\label{lem:contacts}
+There is a probability supported on at most five unit contact normals
+$n$ of $K$ with $\mathbb E n=0$, $\mathbb E nn^T=I/2$. If $p,q$ satisfy
+the selected half-planes $n\cdot x\le1$, then
+\begin{equation}\label{eq:admissible}
+          |p|\le2,\qquad p\cdot q\ge-2,\qquad |p-q|\le2\sqrt3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the normals at which the support function is one, take the convex
+hull of $(n,nn^T-I/2)$ in dimension four. If it misses zero, strict
+separation, followed by adding a small scalar matrix, gives $b,S=S^T$
+with $\tr S>0$ and $b\cdot n+n^TSn<0$ on the contacts. This is the
+first support variation of the ellipse with center $\epsilon b$ and
+matrix $I+\epsilon S$. The expansion is uniform. The variation is
+negative near the contacts and there is positive slack elsewhere, so
+this increases area while preserving inclusion. The convex hull theorem
+now gives the probability. Average the nonnegative products
+$(1-n\cdot p)(|p|+n\cdot p)$ and $(1-n\cdot p)(1-n\cdot q)$, then
+expand the squared distance.
+\end{proof}
+
+For completeness the normalized disk is unique: any competing ellipse
+$b+S\overline\D$, $S>0$, satisfies $b\cdot n+|Sn|\le1$ at the selected
+contacts. Averaging gives $\tr S/2\le1$, so equality of areas requires
+$S=I$ and then $b=0$ by the two moment identities. Maximality passes
+to nondegenerate Hausdorff limits by inner dilation of competitors.
+
+Use $N=24,32,40$ bins around the full circle, with 32 fine arcs per
+bin. Directions are given by short integer vectors divided by
+$M=10^6$, of lengths in $[1-4/M,1]$. Their order and half-turn
+symmetry are checked; equal angular spacing is not needed. Assign
+each selected normal to an incident bin. In an open arc between
+occupied bins, a vector pointing inside the arc whose projections on
+the two \emph{unit} endpoint directions are at most one satisfies all
+selected half-planes: on the complementary arc its largest projection
+is at an endpoint. Call such a vector a pole. For integer endpoints
+$v,w$ the program intersects the lines of level $M(M-8)$, truncates
+the coordinates toward zero and checks the two strict orientation
+signs and both dot products against $M(M-4)$, in grid units. Thus the
+pole is certified independently of its accuracy as a tangent
+intersection. A gap of at least $3N/8$ bins is excluded already by
+the pole of its initial $3N/8$ bins, of length greater than two.
+
+For each possible occupation of at most five bins use the first two
+tests of \eqref{eq:admissible} on its gap poles. The following finite
+statement is checked by \file{verify_contacts.py}, using the actual
+coarse directions and root lists from \file{contact_cover.hpp}. Every
+occupation not excluded contains a listed root, up to reversing either
+coordinate. The independent enumeration checks endpoint projections by
+squaring, without the root generator's prefix pruning.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$N$ & Occupations & Not excluded & Roots \\ \midrule
+24 & 55,454 & 15,098 & 152\\
+32 & 242,824 & 43,992 & 745\\
+40 & 760,098 & 120,878 & 2,883\\ \bottomrule
+\end{tabular}
+\end{center}
+The reversals are isometries even after restoring $A$; they are not
+symmetries required of the body. A root specifies a contact in each
+listed bin and says \emph{nothing} about other bins. In particular gaps
+of the reduced list are not used as empty arcs.
+
+\subsection{Two-sided membership queries}
+A node keeps $P\subset K$ and $Q\subset\R^2\setminus\operatorname{int}K$,
+initially empty. A proposed grid point of radius in $(1,2]$ gives two
+children by adding it to $P$ or $Q$. Boundary overlap is harmless.
+The convex hull of $P$ and checked points of the closed disk is an
+inner polygon, since $\Omega=\operatorname{int}\overline\Omega$.
+For the outer bound intersect the box $[-2,2]^2$, sixteen supporting
+bounds of radius two, and the following constraints.
+\begin{enumerate}
+\item If a member of $P$ has projection greater than one on both short
+endpoints of a fine arc, every direction of the arc is forbidden, by
+normalizing convex combinations. Bracket the remaining subarcs of a
+required bin by short vectors $v,w$. Every $x\in K$ satisfies
+$v\cdot x\le1$ or $w\cdot x\le1$ by the same argument.
+\item For $q\in Q$ a separating normal scales to $q+\tau Jq$, with $J$
+a quarter turn, since its projection on $q$ is positive. The disk gives
+$|\tau|\le\sqrt{|q|^2-1}$ and every $p\in P$ gives
+$(q+\tau Jq)\cdot(p-q)\le0$. Enlarge the resulting interval outwards
+on the grid, checking the square root by squaring. Its endpoints give
+a disjunction at height $|q|^2$ by linearity. Rounding each normal
+coordinate within $1/M$ costs at most $4/M$ in this height on the box.
+\item Merge arcs excluded by $P$ and use their poles, truncating long
+arcs as before. Test them together with $P$ by \eqref{eq:admissible};
+each pole $q$ gives $-q\cdot x\le2$. If extension at one end yields a
+pole violating these tests, the added arc must contain a contact,
+giving a further disjunction. The violation itself is checked; the
+search for it need not be monotone. Poles are never used as inner points.
+\end{enumerate}
+Empty necessary intervals, absence of possible directions in a required
+bin, or contradictory pole tests exclude a node. There are no reflected
+constraints. For disjunctions with levels divided out, the reciprocal
+radial function in direction $e$ is
+\[
+          \max\big\{0,\ \max_j\min(v_j\cdot e,w_j\cdot e)\big\}.
+\]
+It is continuous and positive by the box. Hence the outline is polygonal;
+changes of line occur at feasible intersections of two active lines.
+A line is active at equality if its partner is not strictly satisfied.
+Enumerating these intersections in homogeneous integer coordinates and
+sorting by direction yields all edges, possibly with extra collinear
+vertices. Convexity of this outer region is unnecessary.
+
+Round the two horizontal extents up, translate by their half-difference
+truncated in grid units, and take the larger resulting half-length.
+Partition the \emph{full} horizontal interval. For each outline edge
+round both endpoint coordinates down. The resulting linear interpolant
+errs by between zero and one grid unit per coordinate. Thus for a cell
+$[u,v]$ use interpolated abscissas in $[u-1,v]$ and round the ordinate
+minimum down and the maximum up plus one, using the whole vertical
+range for a qualifying vertical edge. Clip to the box. Extremes of a
+vertical section occur on the outline. This proves that the resulting
+cell intervals enclose all true sections, also after horizontal scaling.
+
+\subsection{The inner count}
+On a closed aspect block $[L,R]$ start with a rational $t$ for which
+\eqref{eq:layers} at $X=L$, $j=1$, has at least $k+1$ certified negative
+directions. On inclusion of a point one may lower $t$ using the inner
+polygon. Join its vertices to zero. On a triangle with successive
+vertices $(x,y),(a,b)$ use the barycentric monomials
+$u^iv^j(1-u-v)^m$, $i+j+m=5$, $m\ge1$. They vanish on the exterior
+edge. Of the fifteen coefficients, six are interior, four lie on each
+radial side and one is central. Identify the radial traces and the
+center, obtaining a conforming space. With $w=xb-ya>0$, the map is
+$(u,v)\mapsto(L(xu+av),yu+bv)$. Dropping a common $L$, the mass
+weight is $w$ and the reference gradient matrix is
+\[
+ \frac1w\begin{pmatrix}a^2+b^2/L^2&-ax-by/L^2\\
+                         -ax-by/L^2&x^2+y^2/L^2\end{pmatrix}.
+\]
+Integrate each barycentric product by $i!j!m!/(i+j+m+2)!$ for its
+resulting exponents. A proposed improvement must again have $k+1$
+strict negatives of an \emph{upper} form. For each normalized trial
+only the horizontal energy changes with aspect, by the decreasing
+factor $A^{-2}$. Thus every retained bound works on the entire block,
+and may be inherited without improvement.
+
+\section{An upper count for buckling by transverse moments}\label{sec:moments}
+We now construct a finite form \emph{below} the clamped form, after a
+trace map. Merely computing a second Ritz upper bound would not suffice.
+
+\subsection{An entire interval of aspects}
+Work at aspect $R$, translating the horizontal interval to $[-\ell,\ell]$.
+Partition it into cells of equal length $d$; in one such cell let
+$[c-h,c+h]$ enclose the vertical sections. We may enlarge $h$.
+Under pullback from aspect $A\in[L,R]$, after division by a positive
+Jacobian, the clamped form is
+\[
+ s^2\|u_{xx}\|^2+2s\|u_{xy}\|^2+\|u_{yy}\|^2
+   -t(s\|u_x\|^2+\|u_y\|^2),\qquad s=(R/A)^2.
+\]
+Subtract its value at $s=1$. Globally $u_x$ has periodic zero traces
+and zero mean in $x$, so $\|u_{xx}\|^2\ge\pi^2\ell^{-2}\|u_x\|^2$.
+In each vertical section use the Dirichlet inequality on $u_x$.
+Since $s+1\ge2$, the form is bounded below by the sum of cell integrals of
+\begin{equation}\label{eq:penalty}
+ \begin{gathered}
+ |u_{xx}|^2+2|u_{xy}|^2-(t+p)|u_x|^2+|u_{yy}|^2-t|u_y|^2,\\
+ p=((R/L)^2-1)\left(t-2P_0/\ell^2-P_0/(2h^2)\right)_+,
+ \qquad P_0=9.8696<\pi^2 .
+ \end{gathered}
+\end{equation}
+The horizontal estimate precedes localization. In particular this does
+not assume monotonicity of buckling levels under affine stretching.
+
+\subsection{Elimination on a section}
+Use $m=3,4$ or $6$ moments, $P_i$ the Legendre polynomials normalized
+by $P_i(1)=1$, and $\ip{v}{w}=\frac12\int_{-1}^1 vw$. For
+$v\in H^r_0(-1,1)$, $r=1,2$, write $a_i=\ip v{P_i}$ for $0\le i<m$.
+We need matrices $C_r(z)$ with
+\begin{equation}\label{eq:legendre}
+ (3-r)\ip{v^{(r)}}{v^{(r)}}-z\ip{v^{(r-1)}}{v^{(r-1)}}
+                 \ \ge\ a^T C_r(z)a .
+\end{equation}
+Expand $v^{(r)}=\sum_{n\ge r}(2n+1)b_nP_n$; the lower coefficients
+vanish by integration by parts. Integration gives
+$v^{(r-1)}=\sum_{n\ge r}b_n(P_{n+1}-P_{n-1})$. Hence the diagonal
+and the $(n,n+2)$ entry are
+\[
+ (3-r)(2n+1)-\frac{z}{2n-1}-\frac{z}{2n+3},\qquad \frac{z}{2n+3}.
+\]
+The first $m$ coefficients $b_{r+i}$ are prescribed by the moments.
+The coefficient of $a_j$ vanishes unless $j\le i$ with $i-j$ even,
+and otherwise equals
+\[
+ -(2j+1)\quad(r=1),\qquad
+ (2j+1)\sum_{s=j+1,j+3,\ldots,i+1}(2s+1)\quad(r=2).
+\]
+This follows by applying $P'_n=\sum_{s=n-1,n-3,\ldots\ge0}(2s+1)P_s$
+once or twice in the integrations by parts.
+
+In each parity let $j$ be the last prescribed index and $N=j+18$.
+Replace $-z(b_N-b_{N+2})^2/(2N+3)$ by
+$-2z(b_N^2+b_{N+2}^2)/(2N+3)$. All omitted terms together are
+nonnegative: the same estimate on the remaining links costs at most
+$2z((2n-1)^{-1}+(2n+3)^{-1})$ per squared coefficient, less than
+$(3-r)(2n+1)$ for $n\ge N+2$, $0\le z\le96$. The retained last
+diagonal loses an additional $z/(2N+3)$. Eliminate back to $j$ by
+Schur complements, checking positivity of every eliminated pivot, then
+substitute the prescribed coefficients. This gives \eqref{eq:legendre}.
+The ordinary tables use steps $1/16$ through $48,64,96$ for $m=3,4,6$,
+respectively. Linear interpolation of lower forms is valid since the
+left side is affine in $z$ for fixed $v$; an upper bound for $z$ is
+safe since it decreases that side.
+
+\subsection{Longitudinal traces}
+For the zero extension set $M_i(x)=\tfrac12\int y^i u(x,y)\dd y$.
+Each belongs to $H^2_0(-\ell,\ell)$ by bounded support and approximation.
+Within a cell put $w=S M$, where row $i$ of $S$ consists of the
+coefficients of $P_i((y-c)/h)$ in $y$. The rescaled moments are $w/h$.
+Write $D_m=\diag(1,3,\ldots,2m-1)$ and $\rho=d^2/h^2$. In the unit
+cell coordinate $\xi$ the lower bound, by Bessel on $u_{xx}$ and
+\eqref{eq:legendre} on $u_x,u$, is
+\begin{equation}\label{eq:cell}
+ \frac{2}{hd^3}\int_0^1
+ \big(w''{}^T D_m w''+w'{}^T G w'+w^T Vw\big)\dd\xi,
+ \quad G=\rho C_1((t+p)h^2),\quad V=\rho^2 C_2(th^2).
+\end{equation}
+One can first slice compact tests and pass to the form closure.
+
+Let $w=l+e$, where $l$ interpolates the endpoint values and first
+derivatives by cubics. The leading energy splits orthogonally by
+integration by parts. Since $e$ is clamped, the periodic inequality on
+$e'$ and Dirichlet inequality on $e$ give
+\[
+ \int e''{}^T D_m e''\ge 28\int e'{}^T D_m e'+90\int e^T D_m e,
+ \qquad 28+90/\pi^2<4\pi^2.
+\]
+For $q>0$ and $D_m+qH>0$ define the symmetric reduction
+\begin{equation}\label{eq:reduce}
+ v^T\mathcal R(H,q)v=\inf_b\{(v+b)^TH(v+b)+b^TD_m b/q\},
+ \quad \mathcal R(H,q)=H-H(H+D_m/q)^{-1}H .
+\end{equation}
+Completing the two squares now gives \eqref{eq:cell} on $l$ with
+$G,V$ replaced by $\mathcal R(G,1/28),\mathcal R(V,1/90)$. No
+positivity of $G,V$ themselves is required. Successive scalar
+minimization replaces a current $H$ by
+$H-q(He_i)(He_i)^T/((D_m)_{ii}+qH_{ii})$, with each denominator
+checked positive. One can factor out $\rho^r$ and use $q=\rho^r/a_r$,
+$a_1=28$, $a_2=90$ on $C_r$.
+
+The Hermite functions are $1-3\xi^2+2\xi^3$, $\xi-2\xi^2+\xi^3$,
+$3\xi^2-2\xi^3$, $-\xi^2+\xi^3$. The Gram matrices of their second,
+first and zeroth derivatives have integer numerators over $1,30,420$.
+Conjugate the moment matrices by $S$, retain $1/h$ and drop only the
+common $2/d^3$. Assemble by identifying $M$ and $d\partial_xM$ at each
+interface, fixing both at the two extreme endpoints to zero. There is
+no condition at the midpoint. For six moments it is better conditioned
+to retain each cell's own Legendre coordinates. At a shared endpoint
+the old values and derivatives are obtained from the new by the same
+triangular matrix $C$, defined by
+\[
+ P_i((c-c_-)/h_-+(h/h_-)z)=\sum_{j\le i}C_{ij}P_j(z).
+\]
+It is invertible and acts by congruence on the previous trace block.
+Here $c_-,h_-$ are the previous enclosure; neither basis is
+differentiated across a jump.
+
+\begin{proposition}\label{prop:trace}
+If the assembled lower matrix has fewer than $k$ strict negatives, then
+$B(t)<k$ for every represented body and aspect.
+\end{proposition}
+\begin{proof}
+On a strictly negative clamped space the trace map is injective, since
+zero traces give a nonnegative lower bound. Its image is a strictly
+negative space for the finite form. Replacing that form by a smaller
+one preserves the conclusion about the image.
+\end{proof}
+
+\section{The finite verification and completion of the convex proofs}\label{sec:cover}
+\subsection{Specification of the calculation}
+The following is the common logic of the three checks. All endpoints
+are specified in thousandths and all starting thresholds in units of
+$10^{-4}$. The function \file{cutoff} in \file{verify_central.py}
+searches for and checks a successful left-end count in \eqref{eq:layers},
+using $L_0=14,26,32$ according as $L<2.5$, $2.5\le L<9$, $9\le L$.
+The factor argument is 100 throughout. Starting once per root, perform
+the following recursion.
+\begin{enumerate}
+\item Construct the outer constraints. Return a geometric exclusion
+only upon a contradiction of necessary conditions.
+\item With the inherited strict membrane bound, return a spectral leaf
+if an enclosing half-height $H$ gives $tH^2\le9.27$ where this shortcut
+is used, or if Proposition~\ref{prop:trace} succeeds. The first test
+uses \eqref{eq:slab} with $W=2H$.
+\item Otherwise query a grid point and visit \emph{both} children,
+allowing a newly certified smaller threshold on inclusion. If no test
+or subdivision is available, report failure, not a leaf.
+\end{enumerate}
+The proposed locations and trial cutoffs need not be exact optimizers.
+Only the certified inequalities enter the induction. With $r$ roots,
+$s$ spectral leaves and $g$ exclusions, a completed binary forest has
+$2(s+g)-r$ nodes. This identity checks the traversal; it is not a
+substitute for checking each leaf.
+
+\paragraph{Index two.}
+The calls \file{round_end()} and \file{long_end()} in
+\file{verify_aspects.py} give the outside ranges with a 56-point disk
+polygon and three moments. The middle \emph{strict} calculation is
+\file{verify_second.py}, not the weaker middle test in the outside
+driver. It uses 40 bins, 80 disk points, grouped fan sectors and the
+reduced tables of Appendix~\ref{app:arithmetic}. The cells per half are
+$48,96,144,192$ at depths $0$--$4$, $5$--$10$, $11$--$16$, $17$ and
+above. From depth 25 or without a usable query an ordinary 320-cell
+per half test is available. The stopping count is two.
+
+\paragraph{Index four.}
+The five groups in \file{verify_fourth.py} use 56 disk points. In the
+order of Table~\ref{tab:forest}, the first and third use six moments,
+32 bins and 56 base cells per half; the second and fourth use four
+moments, 40 bins and 72 base cells, multiplied by $1,2,3,4$ at the
+same depths as above. The last uses 32 or 24 bins, 64--248 base cells
+and four moments for $L<2.5$, three otherwise. In the nonadaptive
+groups and the outside second-index groups the base test may be retried
+at twice the resolution after depth 6 and four times after depth 13.
+Dispatches 3, 7 and 8 all use the full nonsymmetric geometry. The
+stopping count is four.
+
+\paragraph{Index six.}
+The driver \file{verify_sixth.py} uses 24 bins, 80 disk points and
+three moments. It groups fan sectors only at $L\le3$; above 3 the
+ordinary fan is evaluated at the actual $L$. Below $L=2.58$ use the
+reduced tables, with an ordinary 384-cell per half fallback from depth
+31 or without a usable query. Otherwise use the ordinary full interval.
+Base counts per half are 64 for $L<3.3$ and
+$\max(72,\lceil10R\rceil)$ thereafter, with the same depth multipliers
+capped at 1024 cells per half. The stopping count is six.
+
+\begin{table}[tb]
+\centering\small
+\caption{Completed closed blocks. The two edge intervals in the second
+row form one group. Depth is the maximum number of membership queries
+along a path.}\label{tab:forest}
+\begin{tabular}{clrrrr}\toprule
+$k$ & John aspect & Blocks & Roots & Spectral leaves & Depth\\ \midrule
+2 & $[1,1.5]$ &11&14,609&42,339&16\\
+  & $[1.5,1.59]\cup[1.965,2.1]$ &12&34,596&166,423&17\\
+  & $[1.59,1.965]$ &26&74,958&8,544,024&27\\
+  & $[2.1,15]$ &21&16,722&71,687&16\\ \midrule
+4 & $[1,1.5]$ &13&9,685&96,806&26\\
+  & $[1.5,1.81]$ &17&49,011&1,334,591&27\\
+  & $[1.81,1.82]$ &1&745&51,569&23\\
+  & $[1.82,2.1]$ &17&49,011&1,207,280&24\\
+  & $[2.1,26]$ &43&24,919&284,155&30\\ \midrule
+6 & $[2.5,2.58]$ &4&608&505,732&33\\
+  & $[2.58,3.3]$ &12&1,824&328,047&33\\
+  & $[3.3,4.55]$ &15&2,280&21,290&18\\
+  & $[4.55,40]$ &18&2,736&84,974&36\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcome and analytic tails}
+The completed groups in Table~\ref{tab:forest} were checked separately,
+with matching rational endpoints and initial thresholds. The totals
+are as follows. Slab leaves are included in the spectral column.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+$k$&Blocks&Roots&Nodes&Spectral&Slab&Excluded\\ \midrule
+2&70&140,885&17,508,061&8,824,473&721&0\\
+4&91&133,371&5,815,431&2,974,401&717&0\\
+6&49&7,448&1,872,640&940,043&940&1\\ \bottomrule
+\end{tabular}
+\end{center}
+The single exclusion is in $[5.2,5.5]$. For $k=2$ there are 30
+fallback leaves in the reduced calculation. No unfinished block enters
+these counts.
+
+\begin{proof}[Proof of Theorems~\ref{thm:second} and~\ref{thm:fourth}
+and Theorem~\ref{thm:extensions}(iv)]
+Lemma~\ref{lem:contacts} and the occupation check put each normalized
+body in a root up to isometry. The two children cover each parent and
+every spectral leaf proves \eqref{eq:certificate}. This treats the
+finite ranges. For the tails the integer trial test \eqref{eq:layers}
+at $t=3.09$ gives $3,5,7$ strict negatives, respectively, for
+\[
+ (k,A_0,L_0)=(2,15,38),\quad (4,26,40),\quad (6,40,40).
+\]
+The inscribed ellipse bound persists for every
+$A\ge A_0$. By \eqref{eq:admissible} the vertical width is at most
+$2\sqrt3$, unchanged by horizontal stretching. Therefore
+\[
+             \lambda_{k+1}<3.09=37.08/12<\Lambda_1\le\Lambda_k .
+\]
+This closes each infinite half-line. If a ratio tended to one,
+Lemma~\ref{lem:limits} would give either a convex equality case or the
+limit $2c/\pi^2>1$. Both are impossible; the aspect restriction in
+part~(iv) is closed at nondegenerate limits by maximality of the
+limiting ellipse. Finally $\diam(\Omega)/W\le\sqrt3 A$ by
+\eqref{eq:admissible} and the inscribed disk, where $W$ is minimum
+width. In particular $\diam(\Omega)/W\ge5\sqrt3/2$ suffices in (iv).
+\end{proof}
+Together with Section~\ref{sec:odd} this also proves the corollary.
+
+\section{Concentric shells and the disk}\label{sec:shells}
+In spherical harmonic degree $l$ on $a<r<b$, put
+\[
+ L_l=-\partial_r^2-\frac{d-1}{r}\partial_r+\frac{l(l+d-2)}{r^2},
+ \qquad T_l=\partial_r-\frac lr,\qquad
+ T_l^*=-\partial_r-\frac{l+d-1}{r}.
+\]
+The adjoint is formal in $r^{d-1}\dd r$. Direct multiplication gives
+the Darboux pair $L_l=T_l^*T_l$, $L_{l+1}=T_lT_l^*$. For
+$u\in H^2_0(a,b)$ we have $v=T_lu\in H^1_0(a,b)$ and
+\[
+ \|v\|^2=\ip u{L_lu},\qquad
+ \ip{L_{l+1}v}v_{\rm form}=\|T_l^*v\|^2=\|L_lu\|^2
+\]
+by density. The map is injective. The spherical multiplicities
+$m_l=\binom{l+d-1}{d-1}-\binom{l+d-3}{d-1}$, with the second term
+zero for $l<2$, are nondecreasing. Choose an angular isometry into
+degree $l+1$ for each $l$. The images are mutually orthogonal and the
+degree-zero Dirichlet block is unused. If $D_l(t)$ is the Dirichlet
+count in one radial copy, then
+\[
+ D(t)-B(t)\ge D_0(t)+\sum_{l\ge1}(m_l-m_{l-1})D_l(t).
+\]
+When $B(t)>0$, dropping the angular potential gives $D_0(t)\ge1$.
+This proves the shell assertion, including annuli.
+
+On the unit disk the regular Dirichlet frequencies in degree $l$ are
+the positive zeros $j_{l,s}$ of $J_l$. For buckling, the two regular
+radial terms are $r^l$ and $J_l(\omega r)$, by the harmonic--Helmholtz
+decomposition of the equation. The clamped determinant is
+$\omega J_l'(\omega)-lJ_l(\omega)=-\omega J_{l+1}(\omega)$.
+Thus the frequencies are $j_{l+1,s}$. With $m_0=1$, $m_l=2$ for
+$l\ge1$ the same count proves the disk result, avoiding a singular
+endpoint in the factorization. Interlacing and the Bessel recurrence
+give $j_{1,1}<j_{2,1}<j_{0,2}<j_{1,2}$, explaining both equality
+examples in the introduction.
+
+\section{All indices on ellipses}\label{sec:ellipses}
+\subsection{Low levels and a boundary criterion}
+For $k=2,4,5,\ldots,20$ the exact tests of Section~\ref{sec:polynomial}
+give $\Lambda_k>R_k\lambda_{k+1}$ on every ellipse, where the entries
+of $100R_k$ in that order are
+\[
+ 117,122,118,116,129,115,121,121,112,108,119,120,114,115,108,118,110,116.
+\]
+Specifically, \file{ellipse_cert.json} gives successive $X_1$ starting
+from $X_0=1$, with $t,L_0,M$ per row. The integer check
+\file{verify_ellipses.py} gives $D_{X_0}(t/R_k)\ge k+1$ and
+$B_{X_1}(t)<k$ on 481 rows with cutoffs at most 75. For these ellipses
+both endpoint bounds propagate by inclusion. The last membrane tests
+give $R_k\lambda_{k+1}<9.27$ on the 18 half-lines, which suffices by
+\eqref{eq:slab}. The two missing indices are odd.
+
+If the comparison fails, choose a threshold strictly between the two
+levels and off both spectra. The same-index strict inequality forces
+the two counts to agree there. Dilate to make the threshold one, so
+$D(1)=B(1)=k\ge21$. Write the semiaxes as $X\ge Y$, and put
+$T=\sqrt{X^2-Y^2}>0$, $z=T/Y$. Necessarily
+\begin{equation}\label{eq:size}
+                    Y>3,\qquad XY>65 .
+\end{equation}
+Indeed $4Y^2>37.08$ by \eqref{eq:slab}; the enclosing axial rectangle
+gives $D(1)\le XY/\pi$ by placing a unit square below and to the left
+of each counted positive lattice point in its frequency ellipse.
+
+Let $A_D=-\Delta_D$ and $\mathcal H$ be the $L^2$ harmonic space.
+The closed range argument of Section~\ref{sec:polynomial} identifies
+$-\Delta H^2_0=\mathcal H^\perp$. The form of $S=I-A_D^{-1}$ has
+index $D(1)$ and its compression to $\mathcal H^\perp$ has index
+$B(1)$ by setting $f=-\Delta u$. That compression is invertible since
+one is off the buckling spectrum and the perturbation is compact.
+Split off the $S$-orthogonal complement $S^{-1}\mathcal H$. The index
+difference equals the negative index of $\ip h{S^{-1}h}$ on $\mathcal H$.
+For a smooth harmonic extension $h$, $S^{-1}h=h+(A_D-1)^{-1}h$ is
+the Helmholtz extension with the same trace. Green's formula identifies
+this pairing with the harmonic minus Helmholtz outward
+Dirichlet-to-Neumann form on the trace. Thus a single trace with
+larger Helmholtz form contradicts equality of the counts.
+
+Use elliptic coordinates
+\[
+ (x,y)=(T\cosh s\cos\theta,T\sinh s\sin\theta),\quad
+ 0<s<\mu=\arcsinh(Y/T),\quad 0\le\theta<2\pi .
+\]
+The squared scale factor is $T^2(\cosh^2s-\cos^2\theta)$. Let $C$ be
+an eigenfunction of $-\partial_\theta^2+T^2\cos^2\theta$ on $[0,\pi]$
+with Neumann (cosine, $n\ge0$) or Dirichlet (sine, $n\ge1$) data,
+indexed in increasing order. Continue evenly or oddly across zero.
+Reflection, simplicity and nodal count give $C(\theta+\pi)=(-1)^n C(\theta)$.
+With angular value $E$ solve
+\begin{equation}\label{eq:ray}
+ Z''+(V-E)Z=0,\qquad V=T^2\cosh^2s,\qquad
+ (Z(0),Z'(0))=(1,0)\ \text{or}\ (0,1),
+\end{equation}
+respectively. The separated field $ZC$ is regular across the focal
+segment. To see this use the entire solution
+\[
+ \int_0^{2\pi}e^{\ii(x\cos\omega+y\sin\omega)}C(\omega)\dd\omega.
+\]
+On the kernel the angular operators in $\omega$ and $\theta$ agree:
+the phase second derivatives coincide and the squared first derivatives
+in $\theta$ minus those in $\omega$ give
+$T^2(\cos^2\omega-\cos^2\theta)$. Integration by parts and parity put
+the integral in the simple angular space. Its radial factor has the
+stated parity and cannot vanish identically by uniqueness of the
+Fourier transform of a measure. Moreover for $y_*=T\sinh s\to\infty$,
+stationary phase at the two antipodal directions gives, for a real
+$c_0\ne0$,
+\begin{equation}\label{eq:far}
+ \left(Z,\frac{Z'}{T\cosh s}\right)=c_0 y_*^{-1/2}
+ \big((\cos\tau,-\sin\tau)+o(1)\big),\qquad
+ \tau=y_*-n\pi/2-\pi/4 .
+\end{equation}
+Indeed take any fixed angle with $C\ne0$ and differentiate also in
+$y_*$; the two amplitudes differ by $(-1)^n$ and the major radius
+differs from $y_*$ by $O(1/y_*)$.
+
+For trace $C$, the Helmholtz boundary form divided by $\int C^2$ is
+$Z'(\mu)/Z(\mu)$: normal and length factors cancel. For the harmonic
+form use the radial trial $\cosh(s\sqrt E)$ or $\sinh(s\sqrt E)$,
+normalized at $\mu$. Its angular derivative energy is at most $E$ times
+the angular mass. The two traces across the focal segment match; the
+bounded finite-energy trial extends over its endpoints by logarithmic
+cutoffs. Thus it suffices to find one mode with
+\begin{equation}\label{eq:robin}
+ Z(\mu)\ne0,\qquad \frac{Z'(\mu)}{Z(\mu)}>H(E,\mu):=
+ \begin{cases}\sqrt E&\text{cosine},\\
+ \sqrt E\coth(\mu\sqrt E)&\text{sine}.
+ \end{cases}
+\end{equation}
+In the cosine case we dropped a factor $\tanh(\mu\sqrt E)$. No
+simultaneous diagonalization of boundary operators is used.
+
+\subsection{Angular spacing and the thin end}
+For the cosine values we need
+\begin{equation}\label{eq:spacing}
+ E_0\le T,\qquad E_{n+1}\le E_n+2T\quad\text{if }E_n\le T^2-T .
+\end{equation}
+Shift the interval to $[-\pi/2,\pi/2]$, with potential $P=T^2\sin^2 x$.
+The trial $e^{T\cos x}$ has operator quotient pointwise $T\cos x$ and
+negative outward derivatives, proving the first assertion. Solve
+$r'+r^2=P+T$, $r(0)=0$ by the logarithmic derivative of the positive
+even solution of $v''=(P+T)v$. Comparison with $T\sin x$ on the
+positive half gives $r'\le T$ by oddness of $r$. For a Neumann mode
+$f_n$, $g=f_n'-rf_n$ satisfies
+\[
+ g'=-rg-(E_n+T)f_n,\qquad -g''+(P-2r')g=E_ng .
+\]
+In each nodal interval of $f_n$ the signs of $g$ at the ends are
+opposite, including the outer endpoints. Thus $g$ has at least $n+2$
+nodal pieces. At both ends $\partial_\nu g=(E_n+T-r(\pi/2)^2)g/r(\pi/2)$,
+giving nonpositive boundary terms under the hypothesis. Use the pieces
+in the Neumann min--max principle. In particular $E_j\le(2j+1)T$
+for $T\ge2j$.
+
+Suppose $z\ge12$. Then $T>36$. Take the largest integer $p\ge0$ with
+$(p+1/2)\pi<\mu\sqrt{T^2-T}$, possible since $\mu T\ge Y(1-1/864)$.
+The operator $\partial_s^2+V$ with Neumann data at zero and Dirichlet
+data at $\mu$ has a level $S$ between $T^2-((p+1/2)\pi/\mu)^2$ and
+$X^2-((p+1/2)\pi/\mu)^2$. Thus $S>T\ge E_0$ and
+$S/T^2\le1+1/144-(1-1/36)/9<0.9$ by maximality of $p$.
+Take $E_n<S\le E_{n+1}$ so $S-E_n\le2T$ by \eqref{eq:spacing}.
+
+For cosine data decrease $E$ from $S$, write $W=\sqrt{V-E}$,
+$W_m=W(\mu)$, $F=Z'^2+W^2Z^2$. The angle
+$\psi=\arg(Z(\mu)-\ii Z'(\mu)/W_m)$ starts at $\pi/2$ modulo $\pi$.
+Until it advances by $\pi/2$, $ZZ'\ge0$ at the endpoint and
+\[
+ 0<-\partial_E\psi=\frac{W_m\int_0^\mu Z^2\dd s+ZZ'/(2W_m)}{F(\mu)}
+ \le \frac{W_m\mu}{2(T^2-E)} .
+\]
+Use the differentiated Wronskian, $F'=V'Z^2\ge0$ and
+$2\int W^2 Z^2=\int F-Z(\mu)Z'(\mu)$. The upper bound increases with
+$E$. The total advance to $E_n$ is therefore at most
+\[
+ \frac{\mu T W_m(S)}{T^2-S}
+ \le\frac{\sqrt{0.1+1/144}}{12\cdot0.1}<0.28<\arccos\sqrt{0.9},
+\]
+also justifying continuation. Now $Z'/Z=W_m\cot(\psi-\psi(S))$ gives
+\eqref{eq:robin}.
+
+\subsection{Phase estimates from the two ends}
+Where $V>E$, put $\dd\xi=W\dd s$, $h=\sqrt W Z$ and
+$\phi=\arg(h-\ii\dot h)$, with dot denoting $\xi$ differentiation.
+Direct differentiation gives, with $r=\sinh^2s$,
+\[
+ \dot\phi=1+\epsilon\cos^2\phi,\qquad
+ \epsilon W=\frac{T^2}{4W^5}
+ [T^2(r-2)(1+r)+2E(1+2r)].
+\]
+At $\mu$, $Z'/Z=-W_m\tan\phi-V'(\mu)/(4W_m^2)$. Since $\arctan$ is
+1-Lipschitz, a sufficient cosine condition modulo $\pi$ is
+\begin{equation}\label{eq:window}
+ \pi/2<\phi<\pi-w(E),\qquad
+ w(E)=\arcsin(\sqrt E/X)+V'(\mu)/(4W_m^3).
+\end{equation}
+
+\paragraph{Phase from zero.}
+Use the following overlapping ranges. The last two columns give bounds
+for $\delta=\arctan(1/z)$ and an upper bound $w_*$ for
+$\arcsin(\sqrt\rho\cos\delta_{\max})$ at the indicated upper endpoint
+of the $\delta$ interval.
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+$z$ & Additional condition & $\rho$ & $[\delta_{\min},\delta_{\max}]$ & $w_*$\\ \midrule
+$[0.6,4]$ & $Y\ge50$ or $T\ge120$ & .245 & $[.244,1.031]$ & .26\\
+$[0.6,1]$ & $T\ge40$ & .27 & $[.785,1.031]$ & .272\\
+$[1,2]$ & $T\ge40$ & .4 & $[.463,.786]$ & .465\\
+$[2,4]$ & $T\ge50$ & .55 & $[.244,.464]$ & .728\\
+$[4,12]$ & $T\ge120$ & .65 & $[.083,.245]$ & 1\\ \bottomrule
+\end{tabular}
+\end{center}
+For $0\le E\le\rho T^2$, expanding the two differences bounds the
+absolute bracket in $\epsilon W$ by $2T^2(1+r)(1+r-E/T^2)$
+($\rho\le0.8$). Thus $|\epsilon W|\le\sech s/[2T(1-\rho)^{3/2}]$.
+The cosine phase starts at zero and differs at $\mu$ from
+$\int_0^\mu W\dd s$ by at most $e=\delta/[2T(1-\rho)^{3/2}]$.
+In each row,
+\begin{equation}\label{eq:phasebounds}
+ \begin{aligned}
+ \delta(\rho T-1)/2&>\pi+2e,\\
+ \delta/\sqrt{1-\rho}+2e+\arcsin(\sqrt\rho\cos\delta)
+              +1/[4T(1-\rho)^{3/2}]&<\pi/2 .
+ \end{aligned}
+\end{equation}
+For the first bound use the lower endpoints separately except in row
+one. There $T\ge\min(50z,120)$; $z\arctan(1/z)$ increases, so use the
+two outer endpoints with $\arctan(1/0.6)>1.030$. For the second, the
+sum of the first and arcsine terms increases with $\delta$ by
+differentiation. The decimal bounds are rational; the sine and cosine
+Taylor bounds through degrees 7 and 8 (9 and 10 for the tighter first
+row endpoint) are checked in \file{verify_ellipse_asymptotic.py}.
+
+From $E_0$ to $\rho T^2$ the phase integral decreases by at least
+$\delta(\rho T-1)/2$, by integrating $1/(2W)$. Thus some $S>E_0$
+has $Z(\mu)=0$. Take $E_n<S\le E_{n+1}$; $(1-\rho)T>1$ permits
+\eqref{eq:spacing}. At a zero $Z_E Z'=-\int Z^2$, so the phase crosses
+the half-integral multiple of $\pi$ strictly upwards as $E$ decreases;
+it cannot recross it downwards. Hence
+$0<\phi(E_n)-\phi(S)\le\delta/\sqrt{1-\rho}+2e$ on a continuous branch.
+Since $V'(\mu)=2XY$ and $XY\le X^3/(2T)$, the last term of
+\eqref{eq:phasebounds} bounds the correction in \eqref{eq:window}.
+This gives the required mode.
+
+\paragraph{Phase from infinity.}
+Take $z\le0.6$, $Y\ge50$, $\rho=1/20$, $c_1=(1-\rho)^{-1/2}$ and
+$\alpha=\arctan z$. Use cosine indices $0,1,i,j$, where $(i,j)=(3,4)$
+for $T\le10$ and $(1,2)$ otherwise. We claim
+\begin{equation}\label{eq:gaps}
+ E_j\le\rho X^2,\qquad
+ E_i-E_0>2.06\sqrt{E_0}+3.5,\qquad E_j-E_1>2.06\sqrt{E_1}+3.5 .
+\end{equation}
+For $T\le10$ the angular check below gives $E_4<90$; otherwise use
+$E_2\le5T$ and $5T/X^2\le0.05$. Through $T=30$ the gaps are checked
+on 240 closed intervals of length $1/8$, bounding the larger value
+from below at the left and the smaller from above at the right by
+monotonicity. For $T\ge30$ take a cosine--sine partition of unity in
+the shifted variable $x$, whose angle increases linearly from zero to
+$\pi/2$ for $.43\le |x|\le.94$, constant elsewhere. Its localization
+cost is at most $(\pi/1.02)^2<9.5$. On the central support
+$P\ge(.85T)^2 x^2$; on the other $P\ge T^2\sin^2(.43)>5\cdot.85T$.
+Impose orthogonality of the zero-extended central part to the first
+$n$ oscillator modes. Adding the localized energies and subtracting the
+cost gives $E_n\ge(2n+1).85T-9.5$ for $n=1,2$. With \eqref{eq:spacing}
+this proves the gaps at 30 and thereafter by the slower growth of the
+square roots.
+
+For $s\ge\mu$, $E\le\rho V$ and the absolute bracket in $\epsilon W$
+is at most $2T^2(1+r)^2$. Integrate from infinity using \eqref{eq:far}:
+\[
+ \phi_n(\mu)\equiv p-n\pi/2+d_n+\eta_n\pmod\pi,\qquad p=Y-\pi/4,
+\]
+\[
+ d_n=\int_\mu^\infty(T\cosh s-W_n)\dd s,\qquad
+ |\eta_n|\le e=c_1^5\alpha/(2T).
+\]
+Here $\int_\mu^\infty\sech s\dd s=\alpha$. An increment $\Delta E$
+increases $d$ by between $\Delta E\alpha/(2T)$ and $c_1$ times this.
+Also $1/X\le\alpha/T\le1/Y$ and
+$w_n=w(E_n)\le(c_1\sqrt{E_n}+c_1^3/2)/X$. Hence \eqref{eq:gaps},
+$2c_1<2.06$ and $c_1^3+2c_1^5<3.5$ imply
+\[
+ d_i-d_0>w_0+2e,\qquad d_j-d_1>w_1+2e,\qquad d_j-d_0+w_j+2e<\pi/2.
+\]
+For the last bound use $d_j-d_0\le c_1\max(.9,2\alpha)$ from
+\eqref{eq:spacing} and the small-$T$ test, $\alpha<.541$ and
+$w_j+2e\le c_1\sqrt\rho+c_1^3/100+c_1^5/50$. For an even mode the
+interval $\pi/2-d_n+e<p<\pi-d_n-e-w_n$ ensures \eqref{eq:window};
+for an odd mode shift it left by $\pi/2$. The last bound makes the
+intervals for $j,0$ overlap and likewise those for $i,1$. The first
+two strict bounds join these pairs on both sides modulo $\pi$.
+
+\subsection{The remaining compact region}\label{sec:raycheck}
+It remains to consider $Y\le50$, $T\le120$, $z\le12$. If $T\le3$,
+let $a_j,b_j$ be the Dirichlet and buckling frequencies of the unit disk.
+The inner and outer disks give $a_{k+1}>Y$ and $b_k<X<51$. But
+\begin{equation}\label{eq:diskcheck}
+              b_k^2-a_{k+1}^2>9\qquad(k\ge21,\ b_k\le51),
+\end{equation}
+contradicting $X^2-Y^2\le9$. For this finite check use
+Section~\ref{sec:shells}. Orders at least 51 are excluded by angular
+energy. The normalized Bessel series is positive up to 2; thereafter
+the equation for $\sqrt x J_n(x)$ has coefficient at most $17/16$, so
+successive zeros are more than two apart. Test signs on steps at most
+two by summing $n!J_n(x)/(x/2)^n$ through term 111 and bounding the
+alternating tail by term 112. Bisect to width $2^{-10}$, sorting upper
+endpoints for $a$ and lower ones for $b$ with multiplicities. This
+checks \eqref{eq:diskcheck} using 321 zeros and 595 buckling levels in
+\file{verify_ellipse_asymptotic.py}.
+
+For $T\ge3$ the phase ranges leave at most the following rows:
+\begin{center}
+\begin{tabular}{ccc}\toprule
+Focal interval & Upper bound on $Y$ & Integration endpoint\\ \midrule
+$[3,40]$ & $50$ &52\\
+$[40,50]$ & $T/2$ &27\\
+$[50,120]$ & $T/4$ &32\\ \bottomrule
+\end{tabular}
+\end{center}
+We specify the enclosure tests, since point samples of radial signs
+alone would not cover these rows.
+
+\paragraph{Angular brackets.}
+In the orthonormal cosine or sine basis of frequencies $a,a+2,\ldots$,
+start with $a=0,1$ for cosines and $1,2$ for sines, according to parity.
+The position of mode $n$ is $(n-a)/2$ from zero. With $q=T^2/4$ the
+diagonal is $m^2+2q$, with $+q$ for cosine frequency one and $-q$ for
+sine frequency one. The off-diagonals are $q$ except $\sqrt2 q$ from
+zero to two. Use a head of length $\max(22,\lceil T\rceil+10,n+6)$
+for upper bounds. The omitted block is at least $m_*^2 I$ for the
+first omitted frequency $m_*$, since the potential is nonnegative.
+For lower bounds below $m_*^2$ it therefore suffices to append that
+single diagonal with its original coupling. Count negatives by sign
+changes of the leading minors beginning with 1 and omitting zeros,
+using $d_{j+1}=(a_{j+1}-E)d_j-b_j^2d_{j-1}$ for diagonal $a_j$ and
+off-diagonal $b_j$. This is the tridiagonal inertia rule: a zero
+interior minor has opposite-sign neighbors and a terminal zero adds
+no strict negative. At $T=0$ use the diagonal directly. The resulting
+brackets $E^-,E^+$ on the grid $T\in2^{-11}\Z$ have width at most
+$2/4096$.
+
+\paragraph{Comparison of two rays.}
+For fixed mode and type, $0\le E(b)-E(a)\le b^2-a^2$ if $b\ge a$.
+Thus $T^2\cosh^2s-E(T)$ is nondecreasing. On $[a,b]$ compare the
+equation at $(a,E^+(a))$ on the left and $(b,E^-(b))$ on the right.
+The true continuous angle $\arg(Z-\ii Z')$ lies between theirs by its
+scalar equation $\psi'=\sin^2\psi+(V-E)\cos^2\psi$. Zeros are crossed
+upwards. Number positive zeros from one, omitting the initial sine zero.
+For each $j$ take a strict upper bound on the left $j$th zero and a
+point after the right $j$th zero but before the next with
+\[
+          Z'/Z>H_*(s)=\sqrt{E^+(b)+\ind_{\rm sine}\coth^2s}.
+\]
+This dominates \eqref{eq:robin} since
+$E/\sinh^2(\sqrt E s)\le1/s^2\le\coth^2s$. The test persists backwards
+to the right zero: $H_*'+H_*^2\ge E^+(b)$, whereas the logarithmic
+derivative solves the Riccati equation with right side
+$E^-(b)-b^2\cosh^2s$. Between the left zero bound and the right test
+point the phases are on the same branch and $-\tan$ decreases there.
+Thus any resulting nonempty closed interval works on the entire slab.
+
+Compare intervals in $\sinh s=y_*/T$, dividing positions by their own
+focal parameters. A safe lower bound on $\sinh\mu$ is
+\[
+       \max\{3/b,1/12,65/(b\sqrt{b^2+65})\}
+\]
+by \eqref{eq:size} (split at $Y=\sqrt{65}$), rounding the denominator
+up. The upper bounds are $50/a,1/2,1/4$. The check merges the closed
+intervals by sorted left endpoints, bisecting the focal slab if needed.
+
+\paragraph{Certified integration.}
+Write $y=T\sinh s$, $f(y)=Z(s)$, $A=T^2+y^2$ and scale sine data to
+$f'(0)=1$. Then
+\[
+ Af''+yf'+(A-E)f=0.
+\]
+The normal equation for $A^{1/4}f$ has coefficient
+$1-E/A+(y^2-2T^2)/(4A^2)\le1+1/36$, so different zeros are more
+than two units apart. Use signs at integers and bisection. The right
+test is $ff'>0$ and
+$Ay^2(f')^2>(E^+(b)y^2+\ind_{\rm sine}A)f^2$.
+
+On each unit step starting at $l$ continue a polynomial
+$\sum_{n=0}^{N} c_n(y-l)^n$, $N\le151$, with matching value and derivative.
+In units $2^{-112}$ round down the choice of $c_{n+2}$ canceling
+the residual coefficient
+\[
+ A(l)(n+1)(n+2)c_{n+2}+l(n+1)(2n+1)c_{n+1}
+ +(n^2+A(l)-E)c_n+2lc_{n-1}+c_{n-2},
+\]
+with negative subscripts zero. Divide the sum of absolute coefficients
+by $A(l)$ to bound the integrated absolute normalized residual. Through
+degree $N-2$ the cost is at most $(N+1)^3$ integer units for degree
+$N$; compute the last four directly. The sum along each ray is checked
+below $2^{-56}$. For the error $v$, $L=(v^2+v'^2)^{1/2}$ satisfies
+$L'\le EL/(2A)+|\text{normalized residual}|$. The check $E\le22T$
+gives amplification $\exp(\pi E/(4T))<2^{27}$, hence $L<2^{-29}$.
+Simultaneous Horner evaluation at dyadic points costs at most $153^2$
+integer units including the derivative. The guard $2^{-28}$ covers
+both errors. Use only signs outside it, decreasing the absolute
+derivative and increasing the absolute value in the squared test.
+
+The integer computation \file{verify_ellipse_radial.py} covers the
+three rows by 635 closed focal intervals, using 7,318 pairs of
+polynomial integrations including coarser attempts, with modes through
+9. Each accepted interval proves \eqref{eq:robin}, contradicting the
+count equality. This completes Theorem~\ref{thm:all}.
+
+\section{Spectral transfer from a convex superset}\label{sec:transfer}
+We prove Theorem~\ref{thm:extensions}(i) by considering sequences
+$U_n\subseteq C_n$ with one of the indicated excesses tending to zero.
+Normalize $C_n$ to minimum width one. The two alternatives of
+Lemma~\ref{lem:limits} require different arguments.
+
+\subsection{Recovery in the strip}
+First let $U$ be any open subset of the unit strip and $u$ a real
+normalized Dirichlet ground state. In coordinates $x$ along the strip
+and $y$ across it, put $\rho(x)=\int u(x,y)^2\dd y$,
+$F(x)=\int_{-\infty}^x\rho$ and $E=\|u_x\|^2\le\lambda_1-\pi^2$.
+The derivative of $\rho$ is $2\int u u_x\dd y$. Cauchy--Schwarz to
+either side gives $\rho^2\le4FE_-$ and $\rho^2\le4(1-F)E_+$, where
+$E_-+E_+=E$. Consequently $\rho^2\le4EF(1-F)$. For polynomials of
+degree at most $k$, $u p(F)$ has squared norm $\int_0^1 p^2$ and
+excess energy over $\lambda_1$ equal to
+\[
+ \int\rho^3 p'(F)^2\dd x\le4E\int_0^1 s(1-s)p'(s)^2\dd s
+      \le4E k(k+1)\int_0^1p^2\dd s .
+\]
+Test the ground equation by $u p(F)^2$ and expand in shifted Legendre
+polynomials for the last inequality. The multipliers are Lipschitz;
+the substitution also works on flat intervals of $F$. Thus
+\begin{equation}\label{eq:dirstrip}
+ \lambda_{k+1}-\pi^2\le(1+4k(k+1))(\lambda_1-\pi^2).
+\end{equation}
+
+We also need that $\Lambda_1(U_n)\to2c$ in the unit strip implies
+$\lambda_1(U_n)\to\pi^2$. Here is the fixed-level argument. Denote
+the normalized minimizing profile of Lemma~\ref{lem:slab} by $\phi$;
+it is proportional to
+\[
+ \frac{\cosh(by)}{\cosh(b/2)}-\frac{\cos(zy)}{\cos(z/2)}.
+\]
+This difference is positive in $I$: on $(0,1/2)$ the ratio
+$\sin(zy)/\sinh(by)$ decreases, and the derivative of the difference
+vanishes at $1/2$ and is negative before it. Let $\Pi$ project onto
+$\phi$. For a clamped fibre $v$ write
+\[
+ D_\xi(v)=\|(-\partial_y^2+\xi^2-c)v\|^2-c^2\|v\|^2\ge0 .
+\]
+Its only nonzero null vectors occur at $\xi=\pm b$ and are multiples
+of $\phi$. Take real first buckling modes $u_n$ of unit $L^2$ norm.
+Their $H^2$ norms are bounded by Cauchy--Schwarz and \eqref{eq:quotients};
+the integrated defect is $(\Lambda_1-2c)\|\grad u_n\|^2\to0$.
+It follows that
+\begin{equation}\label{eq:fibrelimit}
+ \int\big[(\xi^2-b^2)^2\|\widehat u_n\|^2+
+ (1+\xi^2)\|(I-\Pi)\widehat u_n\|_{H^1(I)}^2\big]\dd\xi\longrightarrow0.
+\end{equation}
+Indeed at large $|\xi|$ the defect expands as
+$\|v''\|^2+2(\xi^2-c)\|v'\|^2+(\xi^4-2c\xi^2)\|v\|^2$, which controls
+the integrand. On a compact frequency interval the integrand is at
+most $\epsilon\|v\|_{H^2}^2+C_\epsilon D_\xi(v)$: otherwise normalize
+in $H^2$, extract a converging frequency and a strong $H^1$ limit and
+use lower semicontinuity and the nullspace description. Integrate and
+send $\epsilon$ to zero.
+
+The field $w_n=e^{-\ii bx}(u_n-\ii\partial_xu_n/b)$ belongs to
+$H^1_0(U_n)$ and has norm at least one by reality. Before modulation
+the multiplier is $1+\xi/b$; the differentiated multiplier after
+modulation is $\ii(\xi^2-b^2)/b$. By \eqref{eq:fibrelimit}, writing
+$\Pi w_n=a_n(x)\phi(y)$, we have
+$\|\partial_x w_n\|+\|w_n-a_n\phi\|_{L^2_xH^1_y}\to0$. Normalize
+$\|a_n\|=1$; then $\|a_n'\|\to0$. For any fixed nonzero
+$g\in C_c^\infty(I)$ the admissible tests $(g/\phi)w_n$ differ from
+$a_ng$ by $o(1)$ in $H^1$. Their quotients tend to $\|g'\|^2/\|g\|^2$.
+Approximate the first transverse sine to obtain the claim.
+
+If the diameters diverge, small Dirichlet excess gives
+$\lambda_1(U_n)\to\pi^2$ directly. Either buckling hypothesis squeezes
+$\Lambda_1(U_n)$ to $2c$ by Lemmas~\ref{lem:slab} and~\ref{lem:limits}.
+In all cases \eqref{eq:dirstrip} gives convergence of every fixed
+Dirichlet level to $\pi^2$, which suffices.
+
+\subsection{Limits on bounded convex bodies}
+Pass to a limit with interior $C$ as in Lemma~\ref{lem:limits}.
+A global $H^j$ field supported on $\overline C$ belongs to $H^j_0(C)$:
+shrink about an interior point and mollify. Under first Dirichlet
+closeness, nonnegative normalized ground states $u_n$ on $U_n$ converge
+along a subsequence strongly in $H^1$ to the positive ground state $u$
+of $C$. Indeed a weak limit has full mass by compactness, and equality
+of limiting energy gives strong convergence. For $f\in C_c^\infty(C)$,
+$(f/u)u_n\to f$ in $H^1$. Approximate a finite basis of low Dirichlet
+modes by such tests to get $\lambda_j(U_n)\to\lambda_j(C)$ by inclusion.
+
+For closeness of $\Lambda_m$, $m=1,2$, put $t=\Lambda_m(C)$. From the
+first $m$ buckling modes on $U_n$ take a real combination $u_n$ of
+unit gradient norm, gradient-orthogonal after extension to the first
+$m-1$ buckling modes of $C$. A subsequential weak $H^2$ and strong
+$H^1$ limit $u\in H^2_0(C)$ satisfies
+\[
+ t\le\|\Delta u\|^2\le\liminf\|\Delta u_n\|^2
+ \le\limsup\|\Delta u_n\|^2\le t .
+\]
+Thus $u$ is an eigenfunction at $t$ and convergence is strong in $H^2$.
+Define $Z=\{x\in C:u=0,\ \grad u=0\}$. For a compact smooth test $f$
+in $C\setminus Z$ the functions
+\[
+ \frac{fu}{u^2+|\grad u|^2}u_n+\sum_i
+ \frac{f\partial_i u}{u^2+|\grad u|^2}\partial_i u_n
+\]
+belong to $H^1_0(U_n)$ and converge strongly to $f$ in $H^1$. The
+multipliers are smooth, since $(-\Delta-t)u$ is harmonic and $u$ is a
+sum of harmonic and Helmholtz solutions in $C$. Therefore
+\begin{equation}\label{eq:cutlimit}
+          \limsup\lambda_j(U_n)\le\lambda_j(C\setminus Z).
+\end{equation}
+If $Z$ is locally finite, the right side equals $\lambda_j(C)$:
+on the support of each compact test use logarithmic cutoffs on annuli
+with radii $r^2,r$ about finitely many points. Their gradient costs
+tend to zero. The next lemma handles the possible obstruction.
+
+\begin{lemma}\label{lem:critical}
+For a real first buckling eigenfunction of $C$, $Z$ is locally finite.
+For a real eigenfunction at $\Lambda_2(C)$, either $Z$ is locally finite
+or $\lambda_4(C\setminus Z)<\Lambda_2(C)$.
+\end{lemma}
+\begin{proof}
+We first justify the local structure of $Z$. The first nonzero
+homogeneous term at a critical zero is $r^m p(\theta)$, $m\ge2$, and
+is biharmonic. Thus
+$(\partial_\theta^2+(m-2)^2)(\partial_\theta^2+m^2)p=0$.
+Zeros have multiplicity at most three. There is at most one line of
+multiple directions, immediately for a quadratic. Otherwise rotate a
+multiple direction to zero and put $l=m-1$. A basis satisfying the
+two zero data there is
+\[
+ \sin(l\theta)\sin\theta,\qquad
+ l\cos(l\theta)\sin\theta-\sin(l\theta)\cos\theta.
+\]
+Its Wronskian is $\sin^2(l\theta)-l^2\sin^2\theta<0$ away from
+multiples of $\pi$, by the strict triangle inequality for the sum of
+$l$ successive powers of $e^{2\ii\theta}$.
+
+Write $u=r^m v(r,\theta)$ with $v$ analytic for signed $r$ near this
+line. Critical zeros off the origin require $v=v_\theta=v_r=0$.
+At a double direction $v_\theta=0$ defines a unique analytic branch.
+Along it $v$ vanishes either identically or only at the origin locally;
+in the first case differentiation also gives $v_r=0$. At a triple
+direction solve $v_{\theta\theta}=0$ for $\alpha(r)$ and write
+$v_\theta=A(r)+B(r,\theta)(\theta-\alpha(r))^2$ with $B\ne0$.
+Use the analytic coordinate $s=(\theta-\alpha)\sqrt{|B|}$. If
+$A\equiv0$ there is one branch. Otherwise write $A=r^d A_0$, $A_0(0)\ne0$.
+For even $d$ there are no real branches or two analytic ones, at
+most one with $v$ identically zero by strict monotonicity between them.
+For odd $d$ the two on the permitted side are exchanged by $h\mapsto-h$
+in $r=\pm h^2$, $s=h^d\sqrt{|A_0(r)|}$. Accumulating zeros would
+force vanishing on both by analyticity, again impossible. Consequently
+each nonisolated point lies locally on a single regular analytic arc
+without endpoint or crossing.
+
+An arc component is a relatively closed embedded circle or proper line.
+Identify $C$ radially with the plane. In the line case adjoin infinity;
+in either case Jordan separation gives at least two components of
+$C\setminus Z$. On any such component $V$, let $u_V=\ind_V u$.
+Then $u_V\in H^2_0(C)$ with derivatives through order two restricted
+by the same indicator, and $u_V,\partial_i u_V\in H^1_0(V)$.
+Indeed on almost every coordinate line the fields and first derivatives
+are absolutely continuous and zero at all cut endpoints and exterior
+endpoints. Summing their integral identities on the intervals preserves
+absolute continuity after restriction. Shrinking and mollifying gives
+the clamped assertion. For the last assertion each restricted field
+is continuous inside $C$, zero outside $V$ there and in $H^1_0(C)$.
+Approximate its positive part by minima with nonnegative compact
+approximants in $C$, then truncate small values to obtain compact
+support in $V$ and mollify; do the same for the negative part. These
+lattice operations are continuous in $H^1$ by the chain rule.
+
+Testing against $u_V$ gives $b_t(u_V)=0$ and hence $q_t(u_V)<0$
+by \eqref{eq:residual}. For $t=\Lambda_1(C)$ every $u_V$ would be a
+ground eigenfunction on $C$, contradicting analyticity if there are two
+components. At $t=\Lambda_2(C)$ we claim $\lambda_2(V)<t$ on each.
+Otherwise $q_t$ is nonnegative on the $q_t$-orthogonal complement of
+$u_V$. Both derivatives are in it by integration on the plane, and
+their values sum to zero. Thus they are null against all tests on
+$V$. At least one is nonzero, so $\lambda_2(V)=t$ and $(-\Delta-t)u$
+is constant on $V$, hence on $C$.
+
+At an interior maximum $p$ of $|u_V|$, possible by global $H^2$
+continuity, the rotational derivative $w=(x-p)^\perp\cdot\grad u$
+vanishes with its gradient. It belongs to $H^1_0(V)$ and solves the
+Helmholtz equation there. A nonzero second Dirichlet eigenfunction on
+a connected planar open set cannot have a critical zero. Indeed it has
+at most two nodal domains: otherwise use two restrictions to make a
+combination orthogonal to the ground state, attaining the second
+minimum but vanishing on a third open set. The restrictions are valid
+by the same truncation argument. A critical zero has a harmonic leading
+term of degree at least two and hence four alternating sign rays.
+Joining the two positive rays by a simple path in the positive set,
+trimmed to meet the rays just at its ends, gives a Jordan curve through
+the zero separating the two negative rays, a contradiction.
+
+Thus $w=0$ and $u$ is locally radial at $p$, of the form
+$a_0+a_1J_0(\sqrt t\,|x-p|)$, hence so throughout $C$. The continuous
+radial boundary distance takes values in the discrete zero set of
+this nonconstant function, forcing a disk. On the unit disk the second
+buckling frequency $j_{2,1}$ is strictly between the radial frequencies
+$j_{1,1}$ and $j_{1,2}$, a contradiction. The claim supplies four
+strictly negative Dirichlet directions on two components.
+\end{proof}
+
+By \eqref{eq:cutlimit} and Lemma~\ref{lem:critical} the locally finite
+case transfers the convex inequalities by inclusion. In the remaining
+case $\limsup\lambda_3(U_n)\le\lambda_4(C\setminus Z)<t$. If the
+uniform constants in (i) did not exist, take violations with
+$\delta=\eta=1/n$ and a fixed choice of the excess along a subsequence.
+Each alternative just proved contradicts such violations.
+
+\section{A local geometric test}\label{sec:local}
+We prove Theorem~\ref{thm:extensions}(ii). We first record an estimate
+also used for the resolvent criterion. For a real clamped $u$ put
+$m=\|u\|^2$, $G=\|\grad u\|^2$, $B=\|\Delta u\|^2$ and
+$\rho=(u^2+|\grad u|^2)^{1/2}$. Then $\rho\in H^1_0$ and
+\begin{equation}\label{eq:minors}
+             \|\grad\rho\|^2\le G+B-2G^2/(m+G).
+\end{equation}
+For $F=(u,\grad u)$ the difference $|\partial_i F|^2-|\partial_i\rho|^2$
+is the sum of squared two-row minors of $(F,\partial_i F)$ divided by
+$\rho^2$, zero on its zero set. Keep $u u_{ii}-u_i^2$ for each $i$;
+their integrals sum to $-2G$. Apply weighted Cauchy--Schwarz and the
+Hessian identity. The chain rule and compact approximation justify the
+zero-boundary assertion. With $\Lambda_1=1$ and a unit first mode,
+$B=G<1$ by \eqref{eq:residual}, so
+$\lambda_1\le2G/(1+G)^2<1/2$. Thus $\Lambda_1>2\lambda_1$.
+
+Return to $\lambda_1(U)=1$ and take $0<\delta\le1/50$ in the local
+boundary condition. Some component $W$ of $U\cap B(x_0,8)$ has
+$\lambda_1(W)\le35/32$. Multiply a ground state by translates of
+$(1-|x|^2/64)_+$; the ground equation gives integrated energy divided
+by integrated mass $1+6/64$. Choose one translate and one component
+with at most this quotient. The product is admissible by approximation
+of the cutoff from inside. Fix $x\in W$, so $W\subset B(x,16)$, and
+take $V$ as in the theorem, $C=C(V)$. It is enough to impose the
+condition for $V$ with $\lambda_1(V)\le35/32$, as here.
+
+The width of $C$ is at least $\pi/\sqrt{35/32}>3$ by slicing. By
+Lemma~\ref{lem:contacts} its maximal ellipse contains a disk centered
+at $o$ of radius greater than $3/4$. For $d=\dist(\cdot,\partial C)$
+inside $C$ the core $\{d>\delta\}$ is convex, since $d$ is the infimum
+of affine distances to supporting lines. It meets $V$: otherwise
+$\int_C|\grad f|^2\ge\tfrac14\int_C f^2/d^2$ would contradict the
+bound on $\lambda_1(V)$. This inequality follows by expanding
+$\int|\grad f-f\grad d/(2d)|^2$ for compact tests using $|\grad d|=1$
+almost everywhere and $\Delta d\le0$, mollifying on the support first.
+No boundary point of $V$ lies in the core. Thus the core is contained
+in $V$, and in particular
+\begin{equation}\label{eq:core}
+                o+(1-2\delta)(C-o)\subset V .
+\end{equation}
+If $U\subset B(x,R)$ then $U=V$ by connectivity and the ratio is at
+least $(1-2\delta)^2\Lambda_k(C)/\lambda_{k+1}(C)$, uniformly above
+one for sufficiently small $\delta$.
+
+Otherwise a path in $U$ yields a first exit $y\in\overline V$ at
+distance $R$ from $x$. For $j=0,\ldots,k$ set $s_j=17j/(100k-8)$.
+Map $W$ by $z\mapsto(1-s_j)z+s_j y$ and then apply the homothety
+in \eqref{eq:core}. The copies lie in $V$; before the homothety their
+enclosing balls have radii at most 8 and centers spaced by at least 17
+since $|x_0-y|\ge R-8$. Their first levels are at most
+$(35/32)/[(24/25)(75/92)]^2<1.9$. Hence
+$\lambda_{k+1}(U)<1.9<2<\Lambda_1(U)$.
+
+\paragraph{From curvature to local support.}
+In normalized units assume $\kappa_-\le\delta/(20R^2)$, with
+$D_\tau\nu=\kappa\tau$ for the outward normal. Shortest paths in
+$\overline U$ exist by compactness; the intrinsic distance is continuous
+by local graph charts. For a unit-speed minimizing path $\gamma$ the
+total turning on length $l$ is at most $l\sup\kappa_-$. Here are
+details accounting for a possibly complicated contact set. Energy
+minimality and one-sided variations by a nonnegative smooth function
+times a strictly inward vector give $\gamma''=\nu(\gamma)\mu$ in the
+interior of the parameter interval, for a nonnegative measure supported
+on contacts. Indeed two independent inward vectors in each chart give
+measure components by the sign of the distributions; all inward vectors
+then force the normal direction. A velocity jump would point strictly
+outward, whereas incoming and outgoing normal components are respectively
+nonnegative and nonpositive. The velocity is thus continuous and locally
+of bounded variation. With a local $C^1$ extension of $\nu$, the function
+$\nu(\gamma)\cdot\gamma'$ vanishes on contacts and its derivative
+measure restricts to zero there: between two contacts the total
+increment and each complementary interval increment vanish, with no
+atoms. The product rule therefore gives
+$\dd\mu=-\kappa(\gamma)\ind_{\rm contact}\dd s$. This proves the
+turning bound, also up to endpoints by limits.
+
+If two points of $V$ were at intrinsic distance at least $3R$, a path
+in $V$ would give an endpoint at exactly $3R$. A minimizing path would
+have chord at least $3R(1-3\delta/(20R))>2R$, impossible. The bound
+extends to $\overline V$. At $p\in\partial V\cap\partial U$ start a
+shortest path to any $q\in V$. Its initial outward projection is
+nonpositive, so $\nu(p)\cdot(q-p)\le3R\cdot3\delta/(20R)<\delta$.
+The same support inequality passes to the convex hull. At other
+boundary points the ball supplies a support. This proves the local
+condition and completes (ii).
+
+\section{Resolvent proximity and thin cuts}\label{sec:thin}
+Normalize $\Lambda_k(U)=1$ and suppose $\lambda_{k+1}(U)\ge1$.
+We will use the next two statements. The second is needed precisely
+when each low level of the comparison set occurs on a different
+component.
+
+\begin{lemma}[Fixed-count coercivity]\label{lem:coercive}
+For fixed $k$ there is $c_k>0$ such that if $D(1)\le k$, then
+$\|(-\Delta-1)u\|\ge c_k\|u\|_{H^2}$ on $H^2_0(U)$. In particular
+$\lambda_k\le1-2\gamma$ for some $\gamma>0$ depending only on $k$
+under the normalization and failure assumption above.
+\end{lemma}
+\begin{proof}
+Let $\|u\|=1$, $\epsilon=\|(-\Delta-1)u\|$, and use the notation of
+\eqref{eq:minors}. Since $|G-1|\le\epsilon$ and $B=2G-1+\epsilon^2$,
+that estimate gives $q_1(\rho)\le-1/2$ for small $\epsilon$.
+Take a smooth square partition $\sum\chi_j^2=1$ subordinate to large
+fixed squares, with $\sum|\grad\chi_j|^2$ uniformly small. One obtains
+it by translating a bump positive on the middle half on a lattice of
+spacing one third the side and dividing by the square root of the
+sum of squares. The localization identity gives
+$\sum q_1(\chi_j\rho)\le-1/4$. Color the squares in finitely many
+disjoint families. In each color at most $k$ squares admit a negative
+Dirichlet test in their intersection with $U$. Their union over all
+colors has bounded area and carries at least $1/4$ of $\rho^2$.
+
+For the zero extension, the part outside $1/2\le|\xi|\le2$ is
+$O(\epsilon)$ in $H^1$ by the Fourier multiplier. Inside this annulus
+the field and its gradient have supremum norms at most
+\[
+ C\left(\int_{1/2}^2\frac{\dd r}{\epsilon^2+(r^2-1)^2}\right)^{1/2}
+ (\epsilon^2\|u\|^2+\epsilon^2)^{1/2}\le C'\sqrt\epsilon
+\]
+by Cauchy--Schwarz. This contradicts the mass bound if $\epsilon\to0$.
+The Hessian identity upgrades the resulting estimate to $H^2$.
+Now \eqref{eq:residual} on the first $k$ clamped modes gives the
+uniform strict Dirichlet bound by min--max.
+\end{proof}
+
+\begin{proposition}[Projection gap]\label{prop:projection}
+For fixed $k\ge2$ and connected $U$ with $\Lambda_k(U)=1\le\lambda_{k+1}(U)$,
+let $P_U$ project onto the first $k$ real Dirichlet modes, extended by
+zero. There exists $c_k>0$ independent of $U$ such that
+\[
+           \sup_{g\ge0,\ \|g\|_2=1}\|(P_Ug)_-\|_2\ge c_k.
+\]
+\end{proposition}
+We give the proof in Appendix~\ref{app:projection}. Positivity failure
+for each individual projection would not suffice; uniformity is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:extensions}(iii)]
+Take a contradicting sequence $U_n,D_n$ with resolvent distances
+tending to zero, $k=2$. Use the fixed $\gamma$ of
+Lemma~\ref{lem:coercive}. Min--max for the resolvents gives
+$\lambda_2(D_n)\le1-3\gamma/2$ and $\lambda_3(D_n)\ge1-o(1)$.
+The first two projections are norm close: on both spectra use a fixed
+continuous function zero through $(2-\gamma/2)^{-1}$ and one from
+$(2-3\gamma/2)^{-1}$ on, approximating it uniformly by polynomials.
+If the two low levels of $D_n$ lie on different components, the low
+projection preserves positivity by disjoint nonnegative ground states.
+This contradicts Proposition~\ref{prop:projection}.
+
+Thus both occur on one component $V_n$, convex by hypothesis. Its width
+$W_n$ is bounded below by $\lambda_1(V_n)\ge\pi^2/W_n^2$, and above
+since it contains a disk of radius $W_n/4$ while
+$\lambda_3(V_n)\ge1-o(1)$. Its diameter is bounded: otherwise the long
+rectangles of Lemma~\ref{lem:limits} force $\lambda_3-\lambda_1\to0$.
+Translate both sets together and take a convex limit with interior $C$;
+then $\lambda_3(C)\ge1$.
+
+There is a linear contraction $T_n:H^1_0(U_n)\to H^1_0(D_n)$ in the
+full $H^1$ norm with $\|T_nv-v\|_2\le o(1)\|v\|_{H^1}$. Indeed write
+$v=R_{U_n}^{1/2}f$ with $f$ supported on $U_n$ and
+$\|f\|_2=\|v\|_{H^1}$, by eigenfunction expansion, and set
+$T_nv=R_{D_n}^{1/2}f$. Approximate the square root uniformly by
+polynomials. In particular
+\begin{equation}\label{eq:T}
+             q_1(T_nv)\le q_1(v)+o(1)\|v\|_{H^1}^2 .
+\end{equation}
+Take a gradient-orthonormal basis of the first two clamped modes on
+$U_n$ and a combination $u_n$ with coefficients $a\in\R^2$.
+Then $b_1(u_n)\le0$, $q_1(u_n)\le-c|a|^2$ and
+$\|u_n\|_{H^2}\le C'|a|$ by Lemma~\ref{lem:coercive} and
+\eqref{eq:residual}.
+
+Apply $T_n$ \emph{separately} to $u_n$ and its first derivatives.
+Restrict to $V_n$ and extend by zero, legitimate by compact approximation
+on $D_n$. In a fixed box take weak $H^1$ and strong $L^2$ limits
+$v,w_1,w_2$, supported on $\overline C$, using common subsequences on
+basis vectors. We do not assume that $T_n$ commutes with derivatives.
+The images on the other components have local strong $L^2$ limits
+$v',w'$ after extraction. By approximation $\grad(v+v')=w+w'$.
+All products of entries from the two groups vanish almost everywhere
+by disjointness before the limit. On $\{|v|+|w|>0\}$ we have
+$v'=w'=0$ and $\grad v'=0$ by Sobolev locality. On the complement
+$w=\grad v=0$. Thus $w=\grad v$ and $v\in H^2_0(C)$ by shrinking and
+mollifying.
+
+Every other component has first level at least $1-o(1)$, so in
+\eqref{eq:T} their total contribution is at least $-o(1)$ for fixed
+$a$. Lower semicontinuity gives $q_1(v)\le-c|a|^2$ and
+$b_1(v)=\sum q_1(w_i)\le0$. This embeds two dimensions into a
+nonpositive clamped space on $C$, contradicting
+$\Lambda_2(C)>\lambda_3(C)\ge1$.
+
+For the cut assertion write $D\subseteq U$, $w=R_U\ind_U$ and
+$S=R_U-R_D$. The weak maximum principle gives positivity preservation
+of $S$ by testing the two equations with the positive part in reverse
+order. If $U\setminus D\subset\{w\le\delta\}$, then
+$(w-\delta)_+\in H^1_0(D)$: first use $\delta+\epsilon$, take minima
+with compact nonnegative approximations in $U$ and use interior
+continuity, then let $\epsilon\downarrow0$. Testing the homogeneous
+difference equation in $D$ by $(w-R_D\ind_U-\delta)_+$ gives
+$0\le S\ind_U\le\delta$. Admissibility follows by domination by
+$(w-\delta)_+$, using the same minimum approximation. Thus the
+$L^\infty$ operator norm is at most $\delta$, as is the $L^1$ norm by
+symmetry. Interpolation gives the required $L^2$ bound.
+\end{proof}
+
+\paragraph{Scope.}
+No uniform gap is asserted in (iii). Two disjoint congruent disks
+attain equality at the second index. The conditions in (i) are
+spectral, not volume conditions; (ii) is local, not a requirement of
+global closeness to a convex hull. None of them removes the remaining
+geometric restrictions from the even-index problem.
+
+\appendix
+\section{One-sided arithmetic and independent checks}\label{app:arithmetic}
+Here we give the error bounds used to turn the matrix comparisons into
+finite certificates. The source directory for the checks is \file{verify/}
+in the accompanying repository. All comparisons are in quadratic-form
+order. Put $\sigma=+1$ for the membrane and $-1$ for buckling. Replacing
+a matrix by a larger one for $+1$ gives a lower bound on its negative
+index; a smaller one for $-1$ gives an upper bound. At each nonzero
+pivot inertia splits exactly into the pivot sign count and the inertia
+of the Schur complement. A one-sided replacement of that complement
+is therefore sufficient, irrespective of the sign of the pivot.
+
+\subsection{Integer and interval operations}
+In \eqref{eq:layers} multiply a rational block of order $n$ by $2^{88}$,
+floor entries and add $\sigma n I$. Indeed an entry error below one
+costs at most $nI$ by $(\sum|x_j|)^2\le n\sum|x_j|^2$. Replace a zero
+pivot by $\sigma$ before elimination. Round each Schur correction by
+integer division, compensating on the current neighbor set by its
+cardinality times $\sigma I$. This proves the count direction by
+induction. All input decimal strings are read as rationals.
+
+In the geometry, grid point coordinates are signed 64-bit integers;
+determinants and homogeneous comparisons use signed 128-bit products.
+With $M=10^6$ line coefficients are bounded by $7M$ and levels by
+$5M$; determinants are bounded by $98M^2$ and their pairwise products
+fit the wider type. The grid and barycentric integers converted to
+binary64 in assembly are exactly representable. The programs require
+assertions, IEEE binary64 round-to-nearest with gradual underflow, no
+reassociation and no multiply-add contraction. The build helper uses
+C++17, \file{-fno-fast-math} and \file{-ffp-contract=off}.
+
+Put $u=2^{-53}$. Allow relative error $u$ plus absolute $2^{-1074}$
+per rounded basic operation in the absence of overflow. In
+\file{moment_bound.hpp}, expand a rounded endpoint $x$ outwards by
+$2^{-51}|x|+2^{-900}$, covering the operation and the rounding of
+the expansion itself. Products use all four endpoint products;
+denominators must be separated from zero. For a diagonal addition take
+the appropriate endpoint. For off-diagonal entries take the lower
+endpoint and charge the width with sign $\sigma$ to both diagonals,
+rounding outwards; use $2|xy|\le x^2+y^2$.
+
+In ordinary elimination a zero pivot is moved in the indicated
+direction. For $v-(f/p)g$ with computed product $z$ a bound on the
+entry error is
+\[
+              2^{-48}\max(|v|,|z|)+2^{-580}.
+\]
+Expand the three rounding errors before taking absolute values. The
+only amplification of absolute underflow before subtraction is by
+$|g|$; the magnitude guards on entries, ratios and corrections allow
+even $2^{383}$ in this estimate. In each upper triangular row charge
+the row maximum of this bound to every affected column diagonal and
+the list length times that maximum to the row diagonal, with sign
+$\sigma$ and outward rounding. This covers the error by the same
+two-variable inequality. The procedure applies also to already reduced
+trace blocks.
+
+\subsection{Grouped elimination and the fan}
+In \file{compact_count.hpp} let $M$ now bound the current entry
+magnitudes, $p$ be the pivot (replace zero by $\sigma2^{-120}$),
+and $E$ the maximum magnitude to its right. With $\operatorname{fl}$
+denoting rounding set
+\[
+ a=\operatorname{fl}(1/p),\qquad
+ Z=\operatorname{fl}(\operatorname{fl}(|a|E)E).
+\]
+Require finite $M,|a|,Z<2^{380}$. The reciprocal is normal and
+$E^2/|p|\le(1+8u)Z+2^{-600}$: expand the reciprocal and two products,
+whose first absolute error is multiplied by at most $2^{380}$.
+Monotonicity on magnitudes controls the individual corrections.
+Including the subtraction, the error of each updated entry is at most
+$uM+5uZ+2^{-590}$, without a relative accuracy assumption on a
+difference. For $m\le12$ remaining rows the common outward diagonal
+charge has magnitude
+\[
+                \operatorname{fl}((M+3Z)m2^{-52}+2^{-280}).
+\]
+Even a factor $1-8u$ on this expression leaves more than $m$ times
+the entry error. The next bound $(M+Z)1.00001+2^{-240}$ covers updates
+and charges, including the outward endpoint expansion. This proves
+the induction for the grouped sweep.
+
+For \file{compact_fan.hpp} first eliminate six triangle interiors by
+ordinary upper elimination. A piece retains its count, four coefficients
+on either radial side and the center. Join consecutive pieces by
+identifying the common side and center, ordering the four shared
+coefficients first. Every entry sums at most two terms, so for largest
+input magnitude $H$ its error is at most $2uH+2^{-1074}$. The positive
+diagonal charge $2^{-47}H+2^{-300}$ covers the order-13 matrix.
+Start the grouped sweep at $2.001H+2^{-240}$ and eliminate four shared
+variables. Close the polygon by identifying the last two sides with
+ordinary upper arithmetic, doubling any off-diagonal term that becomes
+diagonal. Cache entries are local to one aspect block and specify the
+ordered endpoints, cutoff and number of consecutive base edges (zero
+for a general single edge). A base run is split only at its prescribed
+intermediate vertex. Thus caching cannot introduce an edge from a
+different polygon. A bisection that cannot certify an improvement
+leaves the inherited bound unchanged.
+
+\subsection{Reduced three-moment tables}
+In \file{dyadic_count.hpp} use $m=3$, $a_1=28$, $a_2=90$ and tabulate
+\[
+ \mathcal R(C_r(j/16),b_i^r/a_r),\qquad
+ b_i=(4+(i\bmod4))2^{\lfloor i/4\rfloor-21},\quad
+ 0\le i<68,\quad 0\le j\le640 .
+\]
+The infimum in \eqref{eq:reduce} is increasing and concave in $H$ and
+decreasing in $q$. For a row with $b_i\ge\rho$ one may thus interpolate
+the already reduced lower forms at an upper bound on the transverse
+parameter. Positivity of the eliminated quadratic part persists under
+interpolation and decrease of $q$. The exterior factor $\rho^r$ is
+\emph{not} replaced by $b_i^r$. Round entries down to multiples of
+$2^{-24}$, checking excess at most $2^{-23}$ over the rounded value.
+Only indices $0,2$ have a cross term; subtract another $2^{-23}$ on
+both corresponding diagonals. Interpolation weights are multiples of
+$2^{-11}$, so products and sums are exact in binary64 for the checked
+entry magnitudes below $2^{15}$. An unavailable row or column cannot
+certify a leaf.
+
+Here are the error details for assembling these cells. The checks impose
+$1\le\ell\le8$, $2^{-12}\le d\le1/2$, $0<t\le20$ and
+$0\le(R/L)^2-1<1$. The upper endpoint of $d^2$ is within relative
+$2^{-44}+2u$ by comparison with the lower one. Write $f=-c/h$, $g=1/h$;
+$h,g,f$ each use one division of exactly represented integers with
+$.2\le h\le2$, $|f|\le10$. Multiplying the computed $d^2g^2$ by
+$1+2^{-48}$ for row selection covers both occurrences of the error in
+$g$ and the product roundings. Use upper endpoints for the aspect
+change and $t-19.7392/\ell^2$, then subtract $4.9348g^2$ inside the
+positive part in \eqref{eq:penalty}. The positive part is 1-Lipschitz.
+The latter two terms have magnitudes below 21 and 124; even
+$1000u\cdot4(21+124+20)+100\cdot10^{-15}<10^{-10}$. Thus adding
+$10^{-9}$ and rounding up to the next multiple of $2^{-15}$ covers
+possible underestimation of either scaled transverse parameter.
+
+The rows of $S$ are $(1,0,0),(f,g,0),((3f^2-1)/2,3fg,3g^2/2)$.
+For a sector with three diagonal entries $B,J,K$ and cross entry $F$,
+set
+\[
+ X=\max(|f|,g),\quad Y=\max(1.5f^2+.5,3|f|g,1.5g^2),\quad
+ H=\alpha(|B|+|J|X^2+|K|Y^2+2|F|Y).
+\]
+This majorizes the absolute term sum of every transformed entry. Use
+$\alpha=g,g\rho/30,g\rho^2/420$ for $H_0,H_1,H_2$ respectively,
+with $(1,3,5,0)$ for the principal sector. The computed majorants are
+at least $1-2^{-43}$ times the exact ones, apart from absolute
+underflows: at most two occurrences of the $d^2$ bound and fewer
+than 48 basic roundings per term occur. In computing $Y$ the first
+alternative can be formed as $(1.5f^2-.5)+1$, since the intermediate
+magnitude is no larger than the result.
+
+To bound a signed entry, distribute the relative error of each addition
+over its summands. The longest principal monomial has two quadratic row
+coefficients with at most five factors each (two divisions, two
+products, one difference), and at most ten more from scaling, products,
+summation, Hermite multiplication and trace addition. Allow 24 factors
+in total, and 40 for the other sectors plus two $d^2$ errors. The old
+trace has only the last addition. Underflow amplified even by $2^{200}$
+costs less than $2^{-800}$ per operation. With $P$ the old trace
+maximum and $U=12H_0$, $V=36H_1+156H_2$ from the Hermite numerators,
+the resulting entry error is bounded by
+\[
+         2^{-48}U+2^{-42}V+2^{-51}P+2^{-600}.
+\]
+Indeed $(1+u)^{24}-1<25u$ and
+$(1+u)^{40}(1+2^{-44}+2u)^2-1<2^{-42}(1-2^{-40})$.
+Subtract 13 times the first three terms plus $2^{-340}$ from the
+order-12 diagonal, rounding down. This covers all entries of a row
+and rounding the charge. Start the sweep at
+$(U+V+P+\text{charge})1.00001+2^{-240}$. The first cell uses only
+its final endpoint, subsequent cells eliminate the six left variables,
+and the extreme right trace is fixed to zero.
+
+\subsection{Audit boundary}
+The ordinary checks compare 912 ellipse entries and 1,220 fan entry
+triples against direct monomial integration. The moment checks include
+576 transverse pairs, the Hermite matrices, 150 basis changes and 19
+reductions. The independent assembly check encloses 55,340 table entries
+and compares 48 full counts using two-sided integer bounds on rational
+matrices. The contact audit examines 1,058,376 occupations. Finally
+\file{verify_compact.py} checks all $68\cdot641\cdot2=87{,}176$
+reduced sectors by rational integration, elimination and scalar square
+completion. For the difference from each dyadic matrix it checks the
+three diagonals and the determinant on indices $0,2$. It compares 24
+fan and 24 slice counts with independent full assemblies. These examples
+test implementation, not equality of differently relaxed forms in
+general. The full forest executions, not these examples, establish the
+finite part of Section~\ref{sec:cover}.
+
+\section{Proof of the projection gap}\label{app:projection}
+Suppose Proposition~\ref{prop:projection} fails along a sequence of
+connected sets. We suppress the sequence index. Write $q=q_1$, $b=b_1$,
+$A=-\Delta_D$ and use real fields. Throughout $D(1)=k$ by
+\eqref{eq:residual}. We first obtain disjoint limiting fields, then
+estimate a skew pairing \emph{relative to its own size}. Merely showing
+that this pairing tends to zero would not give a contradiction.
+
+\subsection{A finite pencil and concentration}
+Equip $H^2_0$ with the squared norm $\|(A-1)u\|^2$, uniformly equivalent
+to its usual one by Lemma~\ref{lem:coercive}. The form $q$ is compact
+in this norm, with negative index $k$ by density. In its negative
+spectral space choose a basis with
+\begin{equation}\label{eq:pencil}
+ q(u_a,u_b)=-\delta_{ab},\qquad b(u_a,v)=s_a q(u_a,v),\qquad
+ h_a=(A-1)u_a,\qquad 0\le s_a\le1-c_0 .
+\end{equation}
+Indeed an eigenvalue $-\rho_a$ gives $s_a=1-1/\rho_a$; the nonpositive
+index of $b$ is at least $k$, forcing every $\rho_a\ge1$.
+Coercivity bounds $\rho_a$ above. Thus $\|u_a\|_{H^2}\le C$ and
+$(-\Delta-s_a)h_a=0$ in the interior. Set
+\[
+ F_{ia}(f)=q(\partial_i u_a,f)=-\int h_a\partial_i f,\qquad
+ (K_i)_{ab}=F_{ia}(u_b),\qquad \kappa^2=\sum_{i,a,b}|(K_i)_{ab}|^2 .
+\]
+Each $K_i$ is skew by integration by parts. In the $q$-orthogonal
+decomposition $\partial_i u_a=-\sum_b(K_i)_{ab}u_b+r_{ia}$ the
+remainders lie in a nonnegative space. Consequently
+\begin{equation}\label{eq:dual}
+ \sum_{i,a} q(r_{ia})=\kappa^2-\sum_a s_a,\qquad
+ \|F_{ia}\|_{(H^1_0)^*}\le C\kappa,\qquad 0<\kappa\le C.
+\end{equation}
+Use Cauchy--Schwarz on the complement and the uniformly bounded
+$q$-projection. If $\kappa=0$, the $h_a$ are constant by connectivity,
+impossible since $A-1$ is injective on the clamped space and $k\ge2$.
+
+The first $k$ normalized Dirichlet modes $\phi_j$ in $H^1$ and the
+$u_a$ in $H^2$ have uniformly small tails outside large balls about a
+bounded number of centers. Indeed take the centers of the active
+squares in Lemma~\ref{lem:coercive}, with localization cost below
+$\gamma/2$. Off these squares $q(f)\ge-(\gamma/2)\|f\|^2$. Let $\zeta$
+vanish within radius $M/2$ of the centers and equal one past $M$, with
+first and second derivatives $O(M^{-1}),O(M^{-2})$ by a product of
+cutoffs. For large $M$,
+\[
+ -\tfrac\gamma2\|\zeta\phi_j\|^2\le q(\zeta\phi_j)
+ =(\lambda_j-1)\|\zeta\phi_j\|^2+\|\phi_j\grad\zeta\|^2 .
+\]
+This proves the first assertion. Then
+$q(\zeta u_a)\ge-\sum_j|\ip{\zeta u_a}{\phi_j}|^2=-o(1)$.
+Testing \eqref{eq:pencil} with $\zeta^2 u_a$ and expanding derivatives
+gives $\|(A-1)(\zeta u_a)\|^2=-(1-s_a)q(\zeta u_a)+o(1)=o(1)$;
+apply Lemma~\ref{lem:coercive}.
+
+Group centers at bounded mutual distance after extraction. Use a finite
+disjoint union $X$ of copies of $\R^2$, each translated to one group,
+with different groups diverging. Take weak local Sobolev limits $U_a$,
+$\Phi_j$ of the extensions and strong limits one order lower. By the
+tail estimates the $\Phi_j$ are orthonormal, $q(U_a,U_b)=-\delta_{ab}$
+and $K_i$ converges entrywise to the corresponding pairing, using weak
+$L^2$ convergence of $h_a$ to $H_a=(-\Delta-1)U_a$ and strong convergence
+of the gradients. We take $\lambda_j\to\ell_j\le1-2\gamma$.
+
+\subsection{Splitting the limiting energy}
+For compact $L^2$ data on $X$ let $g_n$ denote their translates back
+to the original plane, summed over copies. By diagonal extraction and
+density define a positive self-adjoint contraction $R$ by
+\[
+            \ip f{Rg}=\lim_n\ip{f_n}{(A_n+1)^{-1}g_n} .
+\]
+It preserves nonnegativity. Approximating the limiting modes by compact
+truncations and using the tails shows $R\Phi_j=(1+\ell_j)^{-1}\Phi_j$.
+On the orthogonal complement of their span $L$, $R\le I/2$ by the
+spectral bound on the original complement. The limiting projection $P$
+onto $L$ preserves positivity by the supposed failure of the proposition,
+first on compact nonnegative data and then by density. Thus $L$ is
+closed under absolute value: $|f|\le P|f|$ for $f\in L$ and the norms
+force equality. It has a disjoint nonnegative orthonormal basis $p_j$.
+Indeed divide by $\sum|\Phi_j|$ on its positive set. The resulting
+finite-dimensional lattice contains constants. Every element has finite
+essential range, since otherwise disjoint piecewise linear tents would
+give arbitrarily many independent elements. Minima of tents give the
+indicators of the simultaneous level sets of a basis. Multiply back and
+normalize.
+
+The operator $R$ cannot mix these basis functions. Rotate the original
+modes by the same orthogonal matrix, obtaining $p_{i,n}$ with
+$-\Delta p_{i,n}=\sum_j C_{ij,n}p_{j,n}$ and $C_n=C_n^T\to C$.
+For $i\ne j$ test the two equations by $\chi p_{j,n}$ and $\chi p_{i,n}$
+in a translated copy and subtract. The terms containing $\grad\chi$
+tend to zero by local strong $L^2$, weak $H^1$ convergence and locality
+on disjoint supports. Thus $C_{ij}\int\chi(p_j^2-p_i^2)=0$ for all
+such $\chi$, proving $C_{ij}=0$. Each $p_j$ is therefore an eigenvector
+of $R$. By positivity, first for data dominated by multiples of $p_j$
+and then by density, $L^2(V_j)$ for $V_j=\{p_j>0\}$ is invariant.
+Include the residual region $V_0$.
+
+Define the possibly infinite form
+\[
+ \mathcal E(v)=\sup_g(2\ip v g-\ip g{Rg}),\qquad
+ Q(v)=\mathcal E(v)-2\|v\|^2.
+\]
+The supremum can be taken over compact data. By the spectral theorem
+this is the squared inverse square-root norm for $\mathcal E$; both
+forms split over the regions. We have
+\[
+ Q(v)\ge-\|Pv\|^2,\qquad
+ \|v\|_{H^1(X)}^2\le\mathcal E(v)\le\liminf\|v_n\|_{H^1}^2
+\]
+for Dirichlet fields $v_n$ with local weak limits $v$. For the middle
+inequality dominate the original resolvents in form order by the
+ambient resolvent; cross terms between divergent translates vanish by
+weak convergence of translates. Take the supremum. The last inequality
+follows by testing with each fixed compact datum before passage to the
+limit.
+
+For any combination $U$ of the $U_a$, equality holds in the middle
+inequality by strong convergence with tails. Both $U$ and its derivatives
+have finite energy. Splitting and Sobolev locality give
+$U_j=\ind_{V_j}U\in H^2(X)$ with derivatives restricted by the same
+indicator. Equality passes to each $U_j$ and, by positivity of the
+difference of forms, $Q(U_j,f)=q(U_j,f)$ for all finite-energy $f$.
+In particular $Q(U_j,\partial_iU_j)=0$. On each region $Q$ has at most
+one negative direction, none on $V_0$. If $q(U_j)<0$ this gives
+$Q(\partial_i U_j)\ge0$. If $U_j\ne0$ and $q(U_j)\ge0$, then
+\[
+ \sum_i Q(\partial_i U_j)\ge q(U_j)+\|(-\Delta-1)U_j\|^2>0
+\]
+by the ambient Fourier argument. But the sum over all regions and
+derivatives is at most $\liminf b(u)\le0$ for the corresponding
+combinations before passage to the limit. Hence every nonzero restriction
+is strictly negative. Each restricted space has dimension at most one;
+since the full dimension is $k$, the span is exactly the direct sum
+of $k$ negative lines. After one fixed orthogonal change of basis the
+$U_a$ have disjoint supports up to null sets. Thus $K_i\to0$ and
+$\kappa\to0$. The estimates in \eqref{eq:dual} persist under rotation;
+individual interior equations are used before rotation and then summed.
+
+\subsection{A sign for the limiting pressure}
+For $U=U_a$, $H=H_a$ we have $\grad U\cdot\grad H\le0$ distributionally,
+where $v\cdot\grad H=\operatorname{div}(Hv)-H\operatorname{div}v$.
+Indeed test $F_{ia}$ against $\chi\partial_i u_a$ and sum, for smooth
+compact $\chi\ge0$. The sum tends to zero by \eqref{eq:dual}; in the
+form expansion $\int\chi|D^2u_a|^2$ is lower semicontinuous and the
+other terms converge. This also works with a shift tending to zero in
+place of one and local bounds and dual convergence.
+
+The sign persists for $v\cdot\grad F(H)$ with $v=\grad U$ and any
+bounded increasing Lipschitz $F$. For a positive mollifier $\rho_r$
+the commutator
+\[
+ v\cdot\grad H_r-(v\cdot\grad H)_r
+ =\int\grad\rho_r(y)\cdot(v(x)-v(x-y))H(x-y)\dd y+(H\operatorname{div}v)_r
+\]
+tends to zero locally in $L^1$. The translation estimate bounds the
+local norm by $C\|Dv\|_2\|H\|_2$ on a slightly larger set, so smooth
+approximation proves convergence. Use the chain rule first for smooth
+$F$ with bounded nonnegative derivative and then mollify $F$.
+Testing by cutoffs tending to one, for $F(0)=0$ we get
+$\int F(H)(H+U)\le0$. The field $U$ is bounded by planar $H^2$
+embedding. Truncating the positive and negative excesses outside
+$[-\|U\|_\infty,\|U\|_\infty]$, then using the truncated cube, gives
+\begin{equation}\label{eq:sign}
+ \|H\|_\infty\le\|U\|_\infty,\qquad
+             \int_X H^3U\le-\int_X H^4<0 .
+\end{equation}
+In particular $\grad U$ is continuous by local Poisson regularity.
+The gradients for distinct $a$ are thus disjoint pointwise.
+
+We will also use the zero-shift consequence: if $W\in H^2_{\rm loc}(\R^2)$
+has bounded gradient and $H=-\Delta W$ satisfies this sign, then $H=0$.
+For $b>0$ take bounded increasing $F$ zero below $b$ and positive above.
+Test with $e^{-a\sqrt{1+|x|^2}}$ times a large cutoff, where
+$a\|\grad W\|_\infty<b$. The derivative of the weight costs less than
+$bF(H)$ times the weight, whereas $HF(H)\ge bF(H)$. The outer cutoff
+error vanishes exponentially. This excludes $H>b$; negate $W$ for the
+other side.
+
+\subsection{Cutting off large gradients}
+Put $v_{ia}=\partial_i u_a$, $g_{ia}=2(A+1)^{-1}v_{ia}$ and
+$e_{ia}=v_{ia}-g_{ia}$. Since $(A+1)e_{ia}=F_{ia}$ weakly,
+$\sum\|e_{ia}\|_{H^1}\le C\kappa$. The $g_{ia}$ are uniformly bounded
+by domination by the ambient resolvent on $2|v_{ia}|$ and Fourier
+Cauchy--Schwarz in the plane. For bounded ambient $z\in H^1$,
+\begin{equation}\label{eq:g}
+             \int z^2|\grad g_{ia}|^2\le C\|z\|_{H^1}^2 .
+\end{equation}
+Test by $z^2g_{ia}$ and use Cauchy--Schwarz and the $L^3$ bounds from
+$H^1$. Bounded Sobolev products with a bounded zero-boundary factor are
+admissible by truncation and approximation.
+
+Write $e$ for the list of errors. Take $z=\min(1,\mathcal M(|e|))$,
+with $\mathcal M$ the centered maximal function on the plane. Its
+$H^1$ norm is $O(\kappa)$ by the $L^2$ maximal inequality applied also
+to difference quotients, since translations commute with $\mathcal M$.
+Set $\eta=1-z$ and $\delta(x)=\min(1,\dist(x,U^c))$ on the current
+domain $U$. In the plane $\int|De|^2=O(\kappa^2)$ already controls
+every ball at the scale needed below. Almost everywhere on $\{\eta>0\}$,
+\begin{equation}\label{eq:good}
+  |\grad u_a|+|u_a|/\delta+\delta|h_a|\le C,
+  \qquad \|\delta\grad h_a\|_{L^2(U)}\le C\kappa .
+\end{equation}
+The norm bound holds on the entire domain. For the pointwise bounds
+the mean of $|\grad u_a|$ on balls about the point is bounded. The
+rescaled field $u_a(x+rX)/r$ has bounded oscillation on the unit ball
+by Poincar\'e and planar $H^2$ embedding, since the squared Hessian
+integral is scale invariant and bounded. Use $r=2\delta$ when
+$\delta<1/2$ and continuity of the zero extension. For $h_a$ use the
+interior Helmholtz mean bound on the ball of radius $\delta/2$ before
+rotation. For the norm assertion cover by balls of radii $l$ comparable
+to $\delta$ with doubled balls interior and of bounded overlap. On each,
+$\sup|\partial_i h_a|\le C l^{-2}\|F_{ia}\|_{(H^1_0(2B))^*}$ before
+rotation: lift the solution by $e^{\sqrt{s_a}y}$ in an extra coordinate
+and integrate a smooth radial harmonic mean in $y$. The resulting test
+has the indicated $H^1$ bound by scaling. Squared local dual norms sum
+to at most a constant times the global one squared by bounded overlap
+and duality. This proves \eqref{eq:good}.
+
+In fact, for each $a$,
+\begin{equation}\label{eq:tailpressure}
+ \lim_{M\to\infty}\limsup_n\operatorname*{ess\,sup}_{\eta>0,\ |h_a|>M}
+                   \delta |h_a|=0
+\end{equation}
+with empty supremum taken as zero. Otherwise take good points $x_n$
+with $|h_a(x_n)|\to\infty$ and $r_n|h_a(x_n)|\ge c'>0$,
+$r_n=\delta(x_n)\to0$. Set
+\[
+ W_n(X)=r_n^{-1}u_a(x_n+r_nX),\quad
+ H_n(X)=r_n h_a(x_n+r_nX)=(-\Delta_X-r_n^2)W_n(X).
+\]
+The fields are bounded locally in $H^2$ by the mean gradient, value
+at zero and Hessian bounds just used. A weak local limit $W$ has
+globally bounded gradient: the rescaled $g$ are bounded and the
+rescaled $e$ have bounded means on every centered ball and gradients
+tending to zero in $L^2$ by planar scaling, hence constant limits.
+In the rescaled set $\partial_i H_n=(-\Delta_X+r_n^2)e_{ia}(x_n+r_n X)$
+in the weak Dirichlet sense, tending to zero in local dual norm.
+Testing by cutoff times $\partial_i W_n$ as before gives the zero-shift
+sign on all space, hence $-\Delta W=0$. Yet the unit ball is interior
+and the unrotated pressures satisfy Helmholtz equations with bounded
+parameters and local $L^2$ norms. They converge along a subsequence
+locally uniformly there, contradicting $|H_n(0)|\ge c'$. This proves
+\eqref{eq:tailpressure}.
+
+\subsection{Changed tests and the stress identity}
+Put $w_a=\eta h_a u_a$. By \eqref{eq:good} and $\|\grad\eta\|=O(\kappa)$,
+\[
+ \|u_a\grad(\eta h_a)\|_2\le C\kappa,\qquad
+ \grad w_a=\eta h_a\grad u_a+O_{L^2}(\kappa).
+\]
+These are bounded $H^1_0$ tests: $w_a/\delta\in L^2$ permits cutting
+off the boundary layer. The same bounds apply to mixed products
+$\eta h_bu_a$. Testing $(A-1)u_a=h_a$ by the squared multiplier times
+$u_a$ gives
+\begin{equation}\label{eq:w}
+ q(w_a)=\int\eta^2 h_a^3u_a+\|u_a\grad(\eta h_a)\|^2
+             \longrightarrow\int_X H_a^3 U_a<0 .
+\end{equation}
+First truncate $h_a$ at finite heights and then use dominated convergence
+on each domain by \eqref{eq:good}. For the sequence limit, the products
+$\eta h_bu_a$ converge locally strongly in $L^2$ to $H_bU_a$ by compactness,
+local uniform convergence of $u_a$, weak convergence of $h_b$ and
+$\eta\to1$ in measure. Thus after extraction $h_a\to H_a$ almost
+everywhere where $U_a\ne0$. At bounded pressure levels the integral
+converges by truncation; the high tail is small by
+\eqref{eq:tailpressure}, $|u_a|\le C\delta$ on the good set and
+$\|h_a\|_2\le C$. Spatial tails are small by concentration. Apply
+\eqref{eq:sign}.
+
+For $a\ne b$ we next show
+\begin{equation}\label{eq:cross}
+ \|\ind_{\eta>0}(|D^2 u_b|+|h_b|)|\grad u_a|\|_2=o(1).
+\end{equation}
+Spatial tails use \eqref{eq:good}. On fixed balls it suffices for the
+Hessian to show $\|g_{ia}\grad g_{jb}\|_2\to0$: for the error terms
+use the small $H^1$ norm of $e$ and \eqref{eq:g} with a bounded
+truncation of $e_{ia}$ agreeing on the good set. The zero extensions
+satisfy $-\Delta|g_{ia}|\le2|v_{ia}|$ distributionally by testing
+with an increasing smooth sign approximation vanishing at zero times
+a nonnegative test. Subtracting the Poisson solution on a ball of
+radius $r<1$ gives the mean bound
+\[
+ |g_{ia}(x)|\le |B_r|^{-1}\int_{B(x,r)}|g_{ia}|+Cr
+\]
+by the planar Green function's $L^2$ norm at the center. At fixed $r$
+the averages converge uniformly on compact sets; then let $r\to0$.
+Continuity and disjointness of limiting gradients imply
+$\min(|g_{ia}|,|g_{jb}|)\to0$ locally in essential supremum.
+Testing the equation for $g_{jb}$ by its truncation at $\pm s$ times
+a compact cutoff gives
+$\int_{B\cap\{|g_{jb}|\le s\}}|\grad g_{jb}|^2\le C_Bs$.
+Split there and send $s\downarrow0$. The $h_b$ assertion follows by
+adding the lower-order term and using disjointness.
+
+For $u=u_a$, $v=u_b$, $a\ne b$, set
+\[
+ S_{ij}=\delta_{ij}(u h_b+v h_a+uv-\grad u\cdot\grad v)
+                 +\partial_i u\partial_j v+\partial_i v\partial_j u .
+\]
+Then
+\begin{equation}\label{eq:stressbound}
+ \|\eta S_{ij}\|_{H^1}+\|\eta h_bu_a\|_{H^1}
+                 +\|\ind_{\eta>0} h_b S_{ij}\|_2=o(1).
+\end{equation}
+For the first two terms use the product rule, \eqref{eq:good},
+\eqref{eq:cross} and local convergence of the mixed products to zero.
+Products of gradients with $\eta$ are zero-boundary by bounded
+truncation on the good set. For the last term the gradient products
+use \eqref{eq:cross}. The good-set product $h_bu_a$ tends to zero in
+$L^2$, since $\eta h_bu_a$ does and $\|1-\eta\|_2\to0$ with that
+product bounded on the good set. Thus $h_b^2u_a$ tends to zero there
+in $L^2$ at bounded pressure; on the tail use
+$|h_bu_a|\le C\delta|h_b|$ and \eqref{eq:tailpressure}. For $h_bh_a u_b$
+split at $|h_a|\ge|h_b|$: there use $|h_a|^2|u_b|$; elsewhere use
+$|h_b|^2|u_b|$ at high pressure and $h_a u_b\to0$ at bounded pressure.
+The lower-order term follows directly. This proves \eqref{eq:stressbound}.
+
+In the interior $\sum_j\partial_j S_{ij}=v\partial_i h_a+u\partial_i h_b$.
+Multiplication by $\eta h_b$ yields
+\[
+ F_{ia}(w_b)+F_{ib}(\eta h_bu_a)
+   =-\sum_j\left(F_{jb}(\eta S_{ij})+\int h_b S_{ij}\partial_j\eta\right).
+\]
+Indeed expand the right side using the distributional definition,
+cancel the cutoff derivatives and use the interior identity. The left
+pairings agree with the integrals by boundary cutoff approximation
+since their tests divided by $\delta$ are in $L^2$ and
+\eqref{eq:good} holds. Equations \eqref{eq:dual} and
+\eqref{eq:stressbound} now give $F_{ia}(w_b)=o(\kappa)$.
+Also $q(w_a,w_b)=o(1)$ by \eqref{eq:cross} applied to both mixed
+products, and $q(u_a,w_b)=\int h_aw_b=o(1)$ by weak--strong convergence
+and concentration.
+
+For each fixed $a$ the $k$ fields $u_a$ and $w_b$ for $b\ne a$ therefore
+span a uniformly negative space by \eqref{eq:w}, with bounded
+$q$-projection. Project $\partial_i u_a$ onto it. The projection is
+$o(\kappa)$ in $H^1$ since $F_{ia}(u_a)=0$. Each remainder is in a
+nonnegative space. Summing and using $\sum_{i,a}q(\partial_i u_a)
+=\sum_a b(u_a)\le0$ shows that every remainder has squared form
+$o(\kappa^2)$. Cauchy--Schwarz on the complement gives
+$\|F_{ia}\|_{(H^1_0)^*}=o(\kappa)$ for all $i,a$. Hence every entry
+of $K_i$ is $o(\kappa)$, contradicting the definition and positivity
+of $\kappa$. This proves Proposition~\ref{prop:projection}.
+
+\section*{Reproducibility}
+The verification sources, rational ellipse data and replay commands are
+available in the accompanying repository,
+\href{https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains}{\emph{The second and fourth Payne comparisons on planar convex domains}}.
+The independent checks and the complete aspect traversals are separate
+computations. The latter require the arithmetic assumptions of
+Appendix~\ref{app:arithmetic}.
+
+\section*{Author contributions and disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+D. Buoso and V. Lotoreichik,
+\emph{A note on the failure of Payne's inequality on manifolds with boundary},
+\href{https://arxiv.org/abs/2610.20097}{arXiv:2610.20097} (2026).
+
+\bibitem{Friedlander}
+L. Friedlander, \emph{Remarks on the membrane and buckling eigenvalues for planar domains},
+Mosc. Math. J. \textbf{4} (2004), no.~2, 369--375.
+
+\bibitem{Comment}
+L. Friedlander, \emph{On the paper ``The Payne conjecture for Dirichlet and buckling eigenvalues'', by Genqian Liu},
+\href{https://arxiv.org/abs/2109.08821}{arXiv:2109.08821} (2021).
+
+\bibitem{LP}
+M. Levitin and I. Polterovich, \emph{Payne's conjecture for buckling eigenvalues of odd index},
+\href{https://arxiv.org/abs/2609.12235v2}{arXiv:2609.12235v2} (2026).
+
+\bibitem{Liu}
+G. Liu, \emph{The Payne conjecture for Dirichlet and buckling eigenvalues},
+\href{https://arxiv.org/abs/2109.02561}{arXiv:2109.02561} (2021), withdrawn September 23, 2021.
+
+\bibitem{Payne}
+L. E. Payne, \emph{Inequalities for eigenvalues of membranes and plates},
+J. Rational Mech. Anal. \textbf{4} (1955), 517--529.
+\end{thebibliography}
+\end{document}

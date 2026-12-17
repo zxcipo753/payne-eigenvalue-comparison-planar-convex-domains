@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the release used for verification."
+title: "The second and fourth Payne comparisons on planar convex domains"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains"
+keywords:
+  - Dirichlet eigenvalues
+  - buckling eigenvalues
+  - planar convex domains
+  - computer-assisted proof
+  - spectral geometry
+preferred-citation:
+  type: unpublished
+  title: "The second and fourth Payne comparisons on planar convex domains"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  url: "https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains"

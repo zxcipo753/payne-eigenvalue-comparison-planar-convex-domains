@@ -1,0 +1,36 @@
+{
+  "title": "The second and fourth Payne comparisons on planar convex domains",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "On every bounded nonempty planar convex open set, the third Dirichlet eigenvalue is strictly less than the second clamped buckling eigenvalue and the fifth Dirichlet eigenvalue is strictly less than the fourth buckling eigenvalue. Both ratios of buckling to Dirichlet eigenvalues are uniformly separated from one. The computer-assisted proofs combine a cover by contact normals of a maximum-area ellipse and convex membership tests with one-sided inertia bounds for membrane trials and transverse moment reductions of the clamped form. An analytic strip bound treats unbounded aspect ratios. Together with the planar odd-index theorem of Levitin and Polterovich, the two comparisons establish Payne's shifted inequality through index five for every planar convex domain. The sixth comparison is strict for John aspect at least five halves. Further results include the all-index comparison on planar ellipses and concentric Euclidean shells in dimensions at least two, strict odd comparisons at radially accessible nonstraight corners, and sufficient spectral, local geometric and resolvent conditions on nonconvex planar sets.",
+  "keywords": [
+    "Payne's conjecture",
+    "Dirichlet eigenvalues",
+    "buckling eigenvalues",
+    "convex domains",
+    "spectral geometry",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
