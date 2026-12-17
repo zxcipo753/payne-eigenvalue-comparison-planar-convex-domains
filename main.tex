@@ -74,7 +74,12 @@ associated with Payne's 1955 paper \cite{Payne} is
                  \lambda_{k+1}(U)\le\Lambda_k(U),\qquad k\ge1.
 \end{equation}
 The shift is essential: Cauchy--Schwarz and min--max readily compare
-the two spectra at the \emph{same} index.
+the two spectra at the \emph{same} index. For strict comparison at the
+same index in the planar Stokes formulation see Kelliher
+\cite[Theorem~1.1]{Kelliher}; for the connection of buckling with the
+Krein--von Neumann extension see \cite{AGMST}. Section~\ref{sec:odd}
+gives a direct proof for \eqref{eq:quotients} on arbitrary bounded
+open sets.
 
 Payne gave the first-index argument; Friedlander \cite{Friedlander}
 closed a gap in it in 2004. The 2021 all-index claim \cite{Liu}
@@ -115,10 +120,13 @@ strict at \emph{every odd index}. In particular all five comparisons
 are strict on a planar convex domain whose boundary is not $C^1$.
 \end{corollary}
 
-The weak odd comparisons are those of \cite{LP}. Section~\ref{sec:odd}
-gives the argument and proves the additional strictness. One cannot
-replace all the weak signs by strict ones: on a disk equality holds
-at $k=1,3$.
+The proofs of the second and fourth comparisons are independent of the
+odd-index theorem of Levitin and Polterovich. For completeness, we
+reproduce their variational argument in the form needed for our equality
+analysis, so none of our conclusions requires accepting an external
+unverified computation or an unproved assertion from a preprint.
+Section~\ref{sec:odd} derives the corner strictness from a necessary
+moment condition for equality. On a disk equality holds at $k=1,3$.
 
 \begin{theorem}[Ellipses and shells]\label{thm:all}
 Inequality \eqref{eq:payne} holds for all $k\ge1$ on every open planar
@@ -322,6 +330,18 @@ Up to a nonzero factor the remaining integral is
 This contradiction proves the corner assertion.
 
 \section{The unbounded aspect range}\label{sec:strip}
+Acampora, Cristoforoni, Nitsch and Trombetti
+\cite[Section~2, Theorem~2.1]{ACNT} studied buckling on the infinite
+strip by minimizing over the longitudinal Fourier parameter. They
+obtained an upper bound for the strip infimum from the resulting
+one-dimensional problems and reported a numerical minimum of about
+$3.7570$ for width $\pi$. In our notation this minimum is $2c/\pi^2$.
+We identify the minimizing parameters explicitly and prove the matching
+lower bound via a residual inequality valid for every real shift.
+This gives strictness on bounded sets and the limit at every fixed
+index. Section~\ref{sec:transfer} also uses the minimizing profile to
+recover fixed Dirichlet levels from near equality in the strip.
+
 \begin{lemma}[Strip bound]\label{lem:slab}
 Let $b>0$, $z\in(\pi,2\pi)$ solve
 \[
@@ -835,9 +855,12 @@ $k$ & John aspect & Blocks & Roots & Spectral leaves & Depth\\ \midrule
 \end{table}
 
 \subsection{Outcome and analytic tails}
-The completed groups in Table~\ref{tab:forest} were checked separately,
-with matching rational endpoints and initial thresholds. The totals
-are as follows. Slab leaves are included in the spectral column.
+The groups in Table~\ref{tab:forest} were checked separately.
+The file \file{verify/block_manifest.json} gives all 210
+closed blocks, their initial thresholds, bin and base cell counts,
+dispatches and traversal statistics. The replay uses these inputs,
+recomputing the thresholds before calling the same C++ verifiers as
+the group drivers. Slab leaves are included in the spectral column.
 \begin{center}\small
 \begin{tabular}{rrrrrrr}\toprule
 $k$&Blocks&Roots&Nodes&Spectral&Slab&Excluded\\ \midrule
@@ -1279,9 +1302,10 @@ both errors. Use only signs outside it, decreasing the absolute
 derivative and increasing the absolute value in the squared test.
 
 The integer computation \file{verify_ellipse_radial.py} covers the
-three rows by 635 closed focal intervals, using 7,318 pairs of
-polynomial integrations including coarser attempts, with modes through
-9. Each accepted interval proves \eqref{eq:robin}, contradicting the
+three rows by 635 closed focal intervals. The 1,153 attempts, including
+coarser intervals, use 7,232 distinct pairs of polynomial integrations.
+The highest mode attempted and accepted is 9.
+Each accepted interval proves \eqref{eq:robin}, contradicting the
 count equality. This completes Theorem~\ref{thm:all}.
 
 \section{Spectral transfer from a convex superset}\label{sec:transfer}
@@ -1396,6 +1420,10 @@ If $Z$ is locally finite, the right side equals $\lambda_j(C)$:
 on the support of each compact test use logarithmic cutoffs on annuli
 with radii $r^2,r$ about finitely many points. Their gradient costs
 tend to zero. The next lemma handles the possible obstruction.
+The cut here is along simultaneous zeros of a clamped field and its
+gradient, not along the nodal set of a membrane mode. We establish the
+local structure of this fourth-order zero set directly; the classical
+nodal argument enters only after passage to a Helmholtz solution.
 
 \begin{lemma}\label{lem:critical}
 For a real first buckling eigenfunction of $C$, $Z$ is locally finite.
@@ -1463,12 +1491,19 @@ their values sum to zero. Thus they are null against all tests on
 $V$. At least one is nonzero, so $\lambda_2(V)=t$ and $(-\Delta-t)u$
 is constant on $V$, hence on $C$.
 
+We now adapt the rotation argument of Willms and Weinberger for the
+first buckling problem (see \cite[proof of Theorem~3.16]{GGS}
+and the discussion in \cite{Franzina}) to a component of $C\setminus Z$.
 At an interior maximum $p$ of $|u_V|$, possible by global $H^2$
 continuity, the rotational derivative $w=(x-p)^\perp\cdot\grad u$
 vanishes with its gradient. It belongs to $H^1_0(V)$ and solves the
-Helmholtz equation there. A nonzero second Dirichlet eigenfunction on
-a connected planar open set cannot have a critical zero. Indeed it has
-at most two nodal domains: otherwise use two restrictions to make a
+Helmholtz equation there, since rotations commute with the Laplacian
+and annihilate the constant right side. A nonzero second Dirichlet
+eigenfunction on a connected planar open set cannot have a critical
+zero. We recall the argument from Courant's nodal domain theorem
+\cite[Ch.~VI]{CH} and the local nodal structure (cf.\ \cite{Cheng})
+to make clear that no regularity of $\partial V$ is needed.
+There are at most two nodal domains: otherwise use two restrictions to make a
 combination orthogonal to the ground state, attaining the second
 minimum but vanishing on a third open set. The restrictions are valid
 by the same truncation argument. A critical zero has a harmonic leading
@@ -1509,6 +1544,9 @@ Hessian identity. The chain rule and compact approximation justify the
 zero-boundary assertion. With $\Lambda_1=1$ and a unit first mode,
 $B=G<1$ by \eqref{eq:residual}, so
 $\lambda_1\le2G/(1+G)^2<1/2$. Thus $\Lambda_1>2\lambda_1$.
+This lower bound uses no convexity. It concerns a different direction
+from the convex upper bound $\Lambda_1\le C_2\lambda_1$ with $C_2<4$
+in \cite[Theorem~1.1]{ACNT}.
 
 Return to $\lambda_1(U)=1$ and take $0<\delta\le1/50$ in the local
 boundary condition. Some component $W$ of $U\cap B(x_0,8)$ has
@@ -1659,11 +1697,21 @@ polynomials. In particular
 \begin{equation}\label{eq:T}
              q_1(T_nv)\le q_1(v)+o(1)\|v\|_{H^1}^2 .
 \end{equation}
-Take a gradient-orthonormal basis of the first two clamped modes on
-$U_n$ and a combination $u_n$ with coefficients $a\in\R^2$.
-Then $b_1(u_n)\le0$, $q_1(u_n)\le-c|a|^2$ and
-$\|u_n\|_{H^2}\le C'|a|$ by Lemma~\ref{lem:coercive} and
-\eqref{eq:residual}.
+Choose an $L^2$-orthonormal basis of the \emph{span} of the first two
+buckling modes on $U_n$. For a combination $u_n$ with coefficients
+$a\in\R^2$ we have $\|u_n\|=|a|$. Since $\Lambda_2(U_n)=1$, the whole
+span is nonpositive for $b_1$. Integration by parts therefore gives
+\[
+ \|\Delta u_n\|^2\le\|\grad u_n\|^2
+ \le\|u_n\|\,\|\Delta u_n\|=|a|\,\|\Delta u_n\|.
+\]
+Thus both derivative norms are at most $|a|$; the Hessian identity
+gives $\|u_n\|_{H^2}\le C'|a|$ uniformly in $n$. Since $D(1)\le2$ on
+$U_n$, Lemma~\ref{lem:coercive} and \eqref{eq:residual} now give
+\[
+ q_1(u_n)=b_1(u_n)-\|(-\Delta-1)u_n\|^2
+ \le -c_2^2\|u_n\|_{H^2}^2\le -c_2^2|a|^2 .
+\]
 
 Apply $T_n$ \emph{separately} to $u_n$ and its first derivatives.
 Restrict to $V_n$ and extend by zero, legitimate by compact approximation
@@ -1678,10 +1726,13 @@ $v'=w'=0$ and $\grad v'=0$ by Sobolev locality. On the complement
 $w=\grad v=0$. Thus $w=\grad v$ and $v\in H^2_0(C)$ by shrinking and
 mollifying.
 
-Every other component has first level at least $1-o(1)$, so in
-\eqref{eq:T} their total contribution is at least $-o(1)$ for fixed
-$a$. Lower semicontinuity gives $q_1(v)\le-c|a|^2$ and
-$b_1(v)=\sum q_1(w_i)\le0$. This embeds two dimensions into a
+Every other component has first level at least $1-o(1)$, so its
+contribution to $q_1$ is bounded below by $-o(1)$ times the squared
+$L^2$ norm there. By contraction and the uniform bound, summing over
+these components costs at most $o(1)|a|^2$ in each use of \eqref{eq:T}.
+Lower semicontinuity gives $q_1(v)\le-c_2^2|a|^2$ and, summing the
+derivative estimates, $b_1(v)=\sum_i q_1(w_i)\le\liminf b_1(u_n)\le0$.
+Thus $a\mapsto v$ is linear and injective, embedding two dimensions into a
 nonpositive clamped space on $C$, contradicting
 $\Lambda_2(C)>\lambda_3(C)\ge1$.
 
@@ -1732,10 +1783,21 @@ determinants and homogeneous comparisons use signed 128-bit products.
 With $M=10^6$ line coefficients are bounded by $7M$ and levels by
 $5M$; determinants are bounded by $98M^2$ and their pairwise products
 fit the wider type. The grid and barycentric integers converted to
-binary64 in assembly are exactly representable. The programs require
-assertions, IEEE binary64 round-to-nearest with gradual underflow, no
-reassociation and no multiply-add contraction. The build helper uses
-C++17, \file{-fno-fast-math} and \file{-ffp-contract=off}.
+binary64 in assembly are exactly representable.
+
+The reference runs used Python 3.12.14 and Apple Clang 16.0.0
+(\file{clang-1600.0.26.6}) on ARM64, with signed \file{__int128}.
+The build helper invokes \file{c++} with \file{-std=c++17}, \file{-O3},
+\file{-fno-fast-math}, \file{-ffp-contract=off}, \file{-Wall} and
+\file{-Wextra}. Keep both Python and C++ assertions enabled: no Python
+\file{-O} or \file{PYTHONOPTIMIZE}, and no \file{NDEBUG}.
+Each basic operation must round to IEEE binary64, nearest with ties to
+even, without excess intermediate precision, reassociation or contraction
+of multiply and add. Gradual underflow must hold for both inputs and
+outputs: neither treating subnormal operands as zero nor flushing
+subnormal results to zero is permitted. The format, rounding-mode and
+underflow checks in \file{moment_bound.hpp} are safeguards, not proofs
+that the compiler and processor satisfy all these assumptions.
 
 Put $u=2^{-53}$. Allow relative error $u$ plus absolute $2^{-1074}$
 per rounded basic operation in the absence of overflow. In
@@ -1879,20 +1941,32 @@ its final endpoint, subsequent cells eliminate the six left variables,
 and the extreme right trace is fixed to zero.
 
 \subsection{Audit boundary}
-The ordinary checks compare 912 ellipse entries and 1,220 fan entry
-triples against direct monomial integration. The moment checks include
-576 transverse pairs, the Hermite matrices, 150 basis changes and 19
-reductions. The independent assembly check encloses 55,340 table entries
-and compares 48 full counts using two-sided integer bounds on rational
-matrices. The contact audit examines 1,058,376 occupations. Finally
+Direct monomial integration in \file{verify_ellipse_forms.py} checks
+912 ellipse entries. The 1,220
+entry triples checked by \file{verify_fan.py} are from the symmetric
+Python fan in \file{uncond_fan.py}, not coefficients extracted from
+the production C++ fan. The moment checks include 576 transverse pairs,
+the Hermite matrices, 150 basis changes and 19 reductions.
+The independent assembly audit \file{verify_assembly.py} encloses 55,340
+table entries and compares 48 full C++ counts with two-sided integer
+bounds on independently assembled rational matrices: 12 polygon counts
+using \file{contact_fan.hpp} and 36 section counts at fixed aspect.
+On six intervals of positive width, \file{verify_aspect_width.py}
+checks 24 further counts with nonzero correction in \eqref{eq:penalty},
+using three, four and six moments and the reduced three-moment routine.
+For example, on $[3.1,4.1]$ the correction changes the independent
+three-moment count from 5 to 7. The contact audit examines 1,058,376
+occupations. Finally
 \file{verify_compact.py} checks all $68\cdot641\cdot2=87{,}176$
 reduced sectors by rational integration, elimination and scalar square
 completion. For the difference from each dyadic matrix it checks the
 three diagonals and the determinant on indices $0,2$. It compares 24
 fan and 24 slice counts with independent full assemblies. These examples
 test implementation, not equality of differently relaxed forms in
-general. The full forest executions, not these examples, establish the
-finite part of Section~\ref{sec:cover}.
+general. Likewise the polynomial tests of the pressure identities in
+\file{verify_pressure.py} check algebra, not the limits in
+Appendix~\ref{app:projection}. The full forest executions, not these
+examples, establish the finite part of Section~\ref{sec:cover}.
 
 \section{Proof of the projection gap}\label{app:projection}
 Suppose Proposition~\ref{prop:projection} fails along a sequence of
@@ -2239,21 +2313,65 @@ of $K_i$ is $o(\kappa)$, contradicting the definition and positivity
 of $\kappa$. This proves Proposition~\ref{prop:projection}.
 
 \section*{Reproducibility}
-The verification sources, rational ellipse data and replay commands are
-available in the accompanying repository,
-\href{https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains}{\emph{The second and fourth Payne comparisons on planar convex domains}}.
-The independent checks and the complete aspect traversals are separate
-computations. The latter require the arithmetic assumptions of
-Appendix~\ref{app:arithmetic}.
+The permanent archive is
+\href{https://doi.org/10.5281/zenodo.25317104}{doi:10.5281/zenodo.25317104}.
+The grouped reference traversals in Table~\ref{tab:forest} correspond to
+\href{https://github.com/zxcipo753/payne-eigenvalue-comparison-planar-convex-domains/commit/26249df83b168734d3145c6dd8b325faaf58c263}{repository commit}
+\file{26249df83b168734d3145c6dd8b325faaf58c263}.
+The accompanying bundle records those statistics in
+\file{verify/block_manifest.json}. The revised guards on heuristic
+proposals do not change the certification tests. The manifest's SHA-256,
+checked by \file{verify/check_manifest.py}, is
+\begin{center}\small
+\file{d9bd91623b9b73654ea3c462414c755712ae5941a101512f7a9022309bc8ae5e}.
+\end{center}
+
+From the bundle root run \file{python3 -B verify/verify_proof.py}
+with the arithmetic settings of Appendix~\ref{app:arithmetic}.
+This uses the Python standard library and temporary C++ builds, not
+exploratory datasets. Adding \file{--quick} runs the independent audits,
+ellipse computations, manifest checks, initial thresholds and terminal
+tests, but \emph{not} the convex forests. Only a full run checks every
+leaf. It compares the block reports automatically. To retain them, add
+\file{--output replay.json} to the full command and compare later with
+\file{python3 -B verify/check_manifest.py replay.json}.
+Different heuristic choices can yield a complete certified traversal
+with different statistics. A missing block, failed test or abnormal
+exit is not such a traversal. Neither a matching report nor a tree
+identity substitutes for a successful execution.
 
 \section*{Author contributions and disclosure}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{ACNT}
+P. Acampora, E. Cristoforoni, C. Nitsch and C. Trombetti,
+\emph{An improved version of a spectral inequality by Payne},
+J. Differential Equations \textbf{461} (2026),
+\href{https://doi.org/10.1016/j.jde.2026.114138}{114138};
+\href{https://arxiv.org/abs/2507.08631}{arXiv:2507.08631}.
+
+\bibitem{AGMST}
+M. S. Ashbaugh, F. Gesztesy, M. Mitrea, R. Shterenberg and G. Teschl,
+\emph{The Krein--von Neumann extension and its connection to an abstract
+buckling problem}, Math. Nachr. \textbf{283} (2010), 165--179.
+
 \bibitem{BL}
 D. Buoso and V. Lotoreichik,
 \emph{A note on the failure of Payne's inequality on manifolds with boundary},
 \href{https://arxiv.org/abs/2610.20097}{arXiv:2610.20097} (2026).
+
+\bibitem{Cheng}
+S.-Y. Cheng, \emph{Eigenfunctions and nodal sets},
+Comment. Math. Helv. \textbf{51} (1976), 43--55.
+
+\bibitem{CH}
+R. Courant and D. Hilbert, \emph{Methods of Mathematical Physics},
+Vol.~I, Interscience, New York, 1953.
+
+\bibitem{Franzina}
+G. Franzina, \emph{Boundary vorticity of incompressible 2D flows},
+Z. Angew. Math. Phys. \textbf{75} (2024), article 198.
 
 \bibitem{Friedlander}
 L. Friedlander, \emph{Remarks on the membrane and buckling eigenvalues for planar domains},
@@ -2262,6 +2380,16 @@ Mosc. Math. J. \textbf{4} (2004), no.~2, 369--375.
 \bibitem{Comment}
 L. Friedlander, \emph{On the paper ``The Payne conjecture for Dirichlet and buckling eigenvalues'', by Genqian Liu},
 \href{https://arxiv.org/abs/2109.08821}{arXiv:2109.08821} (2021).
+
+\bibitem{GGS}
+F. Gazzola, H.-C. Grunau and G. Sweers,
+\emph{Polyharmonic Boundary Value Problems},
+Lecture Notes in Mathematics \textbf{1991}, Springer, Berlin, 2010.
+
+\bibitem{Kelliher}
+J. P. Kelliher, \emph{Eigenvalues of the Stokes operator versus the
+Dirichlet Laplacian in the plane}, Pacific J. Math. \textbf{244} (2010),
+no.~1, 99--132.
 
 \bibitem{LP}
 M. Levitin and I. Polterovich, \emph{Payne's conjecture for buckling eigenvalues of odd index},

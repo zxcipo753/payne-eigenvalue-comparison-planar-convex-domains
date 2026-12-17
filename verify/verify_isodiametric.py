@@ -1,5 +1,5 @@
-"""Rational Bessel zero enclosures and finite counts in ISODIAMETRIC.md.
-No numerical library required. Analytic ingredients are in the note.
+"""Auxiliary rational Bessel zero enclosures and disk counts; see main.tex, Section 8.
+The distinct disk comparison (9.9) is checked by verify_ellipse_asymptotic.py.
 """
 from fractions import Fraction as F
 from math import comb, factorial

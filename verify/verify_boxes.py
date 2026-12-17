@@ -1,4 +1,4 @@
-"""Exact rational finite arithmetic for BOXES.md. Python 3.8+, no packages."""
+"""Auxiliary rational box estimates for the comparison in main.tex (1.2)."""
 from fractions import Fraction as F
 from functools import lru_cache
 

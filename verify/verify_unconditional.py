@@ -187,7 +187,7 @@ def verify(cert=None,verbose=False):
         good+=a;discard+=b;maxdepth=max(c,maxdepth)
         if verbose:print('interval',L,R,'leaves',a,'discarded',b,'depth',c,flush=True)
         L=R
-    # At and beyond L the inscribed rhombus alone suffices by SLAB.md.
+    # At and beyond L use the inscribed rhombus and main.tex (3.1).
     assert fan_three(root,L,F(927,100)),L
     print('PASS two-axis convex, second index:',len(cert['cases']),'aspect intervals through',L,'then slab,',
           good,'shape leaves,',discard,'excluded, max depth',maxdepth)

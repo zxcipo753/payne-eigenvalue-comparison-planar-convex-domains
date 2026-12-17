@@ -7,7 +7,9 @@ import subprocess
 import tempfile
 from verify_ellipses import count
 from verify_slab import verify as check_slab
-from verify_isodiametric import ROOTS, S, verify as check_roots
+
+
+BUILD_FLAGS = ('-std=c++17', '-O3', '-fno-fast-math', '-ffp-contract=off', '-Wall', '-Wextra')
 
 
 def subdivision(index):
@@ -72,8 +74,7 @@ def blocks(index, mirror=False):
 def build(root, exe, source):
     compiler = shutil.which('c++')
     assert compiler
-    subprocess.run([compiler, '-std=c++17', '-O3', '-fno-fast-math', '-ffp-contract=off',
-                    '-Wall', '-Wextra', str(root / source), '-o', str(exe)], check=True)
+    subprocess.run([compiler, *BUILD_FLAGS, str(root / source), '-o', str(exe)], check=True)
 
 
 def verify_cover(cover, index, mode, factor):
@@ -112,6 +113,7 @@ def verify(index, mode=0):
 
 
 def rotations():
+    from verify_isodiametric import ROOTS, S, verify as check_roots
     if not __debug__:
         raise RuntimeError('Use Python without -O')
     os.environ['OMP_NUM_THREADS'] = '1'

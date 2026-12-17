@@ -1,4 +1,4 @@
-"""Independent numerical check of the sign and extension for BEAMS.md.
+"""Exploratory disk beam tests, not used in the disk proof of main.tex, Section 8.
 
 Unit disk, centered at (0,1). Angular plane wave quadrature + trapezoidal
 boundary quadrature + exact Fourier multipliers |n| for harmonic energy.

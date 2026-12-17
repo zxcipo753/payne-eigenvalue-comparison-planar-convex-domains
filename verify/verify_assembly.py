@@ -24,7 +24,8 @@ def inertia(entries):
     return results[0]
 
 
-def polygon_count(points, aspect, level):
+@lru_cache(None)
+def polygon_forms(points, aspect):
     terms, _ = fan(5)
     polys = [expand(*term) for term in terms]
     labels = {}
@@ -50,9 +51,14 @@ def polygon_count(points, aspect, level):
             for col in range(row+1):
                 pair = tuple(sorted((mapping[row], mapping[col])))
                 energy = dot(first_part[row], first_part[col])/aspect**2+dot(second_part[row], second_part[col])
-                value = energy/det-level*det*dot(test, polys[col])
-                entries[pair] = entries.get(pair, 0)+value
-    return inertia(entries)
+                stiffness, mass = entries.get(pair, (0, 0))
+                entries[pair] = stiffness+energy/det, mass+det*dot(test, polys[col])
+    return entries
+
+
+def polygon_count(points, aspect, level):
+    forms = polygon_forms(tuple(points), aspect)
+    return inertia({pair: stiffness-level*mass for pair, (stiffness, mass) in forms.items()})
 
 
 def inverse(matrix):
@@ -148,8 +154,12 @@ def transverse(size, offset, parameter, ratio):
     return [[ratio**offset*(raw[row][col]-loss[row][col]) for col in powers] for row in powers]
 
 
-def slice_count(cells, size, aspect, level):
+def slice_count(cells, size, aspect, level, left=None):
     step = 2*aspect/len(cells)
+    assert left is None or 0 < left <= aspect
+    stretch = 0 if left is None else (aspect/left)**2-1
+    constant = Rat('9.8696')
+    largest = 0
     entries = {}
     shape = [(1, 0, -3, 2), (0, 1, -2, 1), (0, 0, 3, -2), (0, 0, -1, 1)]
     forms = []
@@ -161,10 +171,15 @@ def slice_count(cells, size, aspect, level):
     for pos, (bottom, top) in enumerate(cells):
         center, half = (top+bottom)/2, (top-bottom)/2
         parameter, ratio = level*half**2, step**2/half**2
-        assert (16*parameter).denominator == 1 and ratio <= Rat(2, 5)
+        assert ratio <= Rat(2, 5)
+        if left is None:
+            assert (16*parameter).denominator == 1
+        penalty = stretch*max(0, level-2*constant/aspect**2-constant/(2*half**2))
+        largest = max(largest, penalty)
         change = [[sum(legendre(row)[power]*comb(power, col)*(-center)**(power-col)/half**power
                        for power in range(col, row+1)) for col in powers] for row in powers]
-        blocks = [conjugate(transverse(size, offset, parameter, ratio), change) for offset in (2, 1)]
+        blocks = [conjugate(transverse(size, 2, parameter, ratio), change),
+                  conjugate(transverse(size, 1, parameter+penalty*half**2, ratio), change)]
         blocks.append(conjugate(leading, change))
         traces = [(slot, moment, (2*(pos-1)+slot)*size+moment) for slot in range(4)
                   for moment in powers if 0 < pos+slot//2 < len(cells)]
@@ -174,6 +189,8 @@ def slice_count(cells, size, aspect, level):
                     continue
                 value = sum(form[slot][other]*block[moment][power] for form, block in zip(forms, blocks))/half
                 entries[row, col] = entries.get((row, col), 0)+value
+    if stretch:
+        assert largest > 0
     return inertia(entries)
 
 
@@ -182,7 +199,8 @@ def verify():
     expected = []
     def include(data, aspect, level, mode):
         coordinates = [(Rat(first, 4), Rat(second, 4)) for first, second in data]
-        requests.append(' '.join(map(str, [mode, len(data), aspect, level]+[component*250000 for pair in data for component in pair])))
+        header = [mode, len(data), aspect*250, aspect*250, level*10000]
+        requests.append(' '.join(map(str, header+[component*250000 for pair in data for component in pair])))
         value = (slice_count(coordinates, mode, Rat(aspect, 4), level) if mode else
                  polygon_count(coordinates, Rat(aspect, 4), level))
         expected.append(value)

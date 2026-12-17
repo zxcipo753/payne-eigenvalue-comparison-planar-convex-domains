@@ -1,5 +1,5 @@
 """Second-order, cluster-mean ball perturbation screen, normalized by 2t.
-Exploratory floating point only. See STATE.md for conventions and limitations.
+Exploratory floating point only, not part of the proof in main.tex, Section 8.
 """
 from spectra import bessel_zeros, OUT, harmonic_mult,save
 def times_x(d,coeffs):

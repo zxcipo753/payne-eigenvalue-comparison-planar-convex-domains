@@ -1,4 +1,4 @@
-"""Exact rational checks for DIAMETER.md. No packages. Run without -O."""
+"""Auxiliary Bessel determinant tests, not used in the diameter criterion of main.tex, Section 7.2."""
 from fractions import Fraction as F
 from math import factorial,comb
 

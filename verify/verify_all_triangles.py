@@ -1,5 +1,6 @@
 """Rational verification of a factor 11/10 for index two on planar triangles.
-Read TRIANGLE_SECOND.md for the variational reduction and interval cover.
+Uses the counts and strip bound of main.tex (2.2) and (3.1). This auxiliary
+triangle cover is not part of the general convex cover in Section 7.
 """
 from fractions import Fraction as F
 from functools import lru_cache

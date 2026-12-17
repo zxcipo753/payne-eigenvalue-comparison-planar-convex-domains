@@ -1,4 +1,4 @@
-"""Exact cutoff, smoothed-pressure and transport algebra in ALL_DIMENSIONS.md.
+"""Pressure, transport and stress algebra for main.tex, Appendix B.3 and B.5, including (B.7).
 
 Independent tensor-polynomial trials on [-1,1]^d. These do not verify
 limit arguments, any geometric hypothesis, or general eigenvalue inequalities.

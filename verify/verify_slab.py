@@ -1,4 +1,4 @@
-"""Rational sign and aspect checks for SLAB.md. No floating-point special functions."""
+"""Rational root signs and strip constants for main.tex, Lemma 3.1 and (3.1)."""
 from fractions import Fraction as F
 from math import factorial
 

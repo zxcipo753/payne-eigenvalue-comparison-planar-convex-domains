@@ -1,4 +1,5 @@
 #include "contact_fan.hpp"
+#include "dyadic_count.hpp"
 #include "local_moments.hpp"
 #include <iostream>
 #include <string>
@@ -31,21 +32,23 @@ int main(int argc,char **argv) {
     if(argc==2 && std::string(argv[1])=="--tables") {tables();return 0;}
     assert(argc==1);
     Fan fan;
-    int mode,count,aspect,level;
-    while(std::cin>>mode>>count>>aspect>>level) {
-        Box stretch=Box(aspect)/4;
+    int mode,count,left,right,level;
+    while(std::cin>>mode>>count>>left>>right>>level) {
+        assert(0<left && left<=right);
+        Box start=Box(left)/1000,stop=Box(right)/1000,target=Box(level)/10000;
         if(mode==0) {
             Polygon points(count);
             for(auto &point:points)std::cin>>point.horizontal>>point.vertical;
-            std::cout<<fan.count(fan.sectors(points,stretch),Box(level))<<"\n";
+            std::cout<<fan.count(fan.sectors(points,start),target)<<"\n";
         } else {
             vector<Cell> cells(count);
             for(auto &cell:cells)std::cin>>cell.lower>>cell.upper;
-            if(mode==6)std::cout<<local_count<6>(cells,grid,stretch,stretch,level,500)<<"\n";
+            if(mode==6)std::cout<<local_count<6>(cells,grid,start,stop,target,500)<<"\n";
+            else if(mode==-3)std::cout<<dyadic_count(cells,grid,start,stop,target,500)<<"\n";
             else {
                 assert(mode==3 || mode==4);
                 auto measure=mode==3?half_count:four_count;
-                std::cout<<measure(cells,grid,stretch,stretch,level,false,500,1)<<"\n";
+                std::cout<<measure(cells,grid,start,stop,target,false,500,1)<<"\n";
             }
         }
         assert(std::cin);

@@ -1,4 +1,4 @@
-"""Standalone exact finite checks for DUMBBELLS.md. No floating point packages.
+"""Auxiliary dumbbell estimates, not used in the thin-cut proof of main.tex, Section 12.
 
 These test the factorization, the height calculation, the sphere covariance
 and the two variational square completions. Compact convergence, passing from

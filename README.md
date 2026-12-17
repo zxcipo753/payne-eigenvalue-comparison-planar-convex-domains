@@ -93,3 +93,12 @@ Please cite Peiwei Wu and Qian Peng, *The second and fourth Payne comparisons on
 ## Author contributions and disclosure
 
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+## Proof-Only Verification Runner
+
+Run the canonical proof-only verification suite (or quick manifest & rational check mode):
+
+```bash
+python3 -B verify/verify_proof.py --quick
+python3 -B verify/verify_proof.py
+```

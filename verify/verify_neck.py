@@ -1,4 +1,4 @@
-"""Rational tests of NECK.md (9) and HARDY.md (10), plus auxiliary estimates.
+"""Auxiliary product and minor tests; compare main.tex (11.1) and Appendix B.5.
 
 Use tensor polynomials on [-1,1]^d with both clamped traces zero.
 Classical functional-analytic results and limiting arguments are not automated.
@@ -80,7 +80,7 @@ def minor_checks():
 def verify():
     # Three-ball exponent > 1/2, and the central cylinder is in the core.
     assert 5**2 < 24*Q(3,2) and 17 < Q(17,4)**2
-    # At unit frequency and mass, epsilon <= 1/(10d) suffices in COUNT_GAP.
+    # Auxiliary fixed-count estimate at unit frequency and mass; cf. main.tex, Lemma 12.1.
     # d*delta_B <= 1/5 + 1/200, G>=19/20, 1+G<=41/20.
     assert Q(4)*Q(19,20)**2/Q(41,20) - Q(1,5)-Q(1,200) > 1
     n = sum(verify_product(d,s) for d,s in product(range(2,7),range(1,9)))

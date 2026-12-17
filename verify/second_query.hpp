@@ -16,6 +16,8 @@ struct Query {
         }
     }
     Point choose(const Outline &shape,const Polygon &inner,const Polygon &inside) const {
+        if(shape.empty() || inner.empty())return {};
+        for(auto point:shape)if(point.den<=0)return {};
         double high[count],low[count];
         auto project=[&](auto &polygon,double *result) {
             auto xy=[](auto point){
@@ -29,8 +31,10 @@ struct Query {
                 for(int pos=0;pos<count;++pos) {
                     double first=cosine[pos]*next.second-sine[pos]*next.first;
                     double second=sine[pos]*prev.first-cosine[pos]*prev.second;
-                    if(first<0 || second<0 || first+second==0)continue;
-                    double value=(prev.first*next.second-next.first*prev.second)/(first+second);
+                    double denominator=first+second;
+                    if(first<0 || second<0 || denominator<=0 || !std::isfinite(denominator))continue;
+                    double value=(prev.first*next.second-next.first*prev.second)/denominator;
+                    if(!std::isfinite(value))continue;
                     result[pos]=std::clamp(value,1.,2.);
                 }
                 prev=next;
@@ -47,7 +51,7 @@ struct Query {
         Point choice={};
         for(int pos=0;pos<count;++pos) {
             double gap=high[pos]-low[pos];
-            if(gap<.012)continue;
+            if(!std::isfinite(gap) || gap<.012)continue;
             for(double fraction:{.105,.18,.255,.35,.47,.6}) {
                 Int ratio=std::llround(128*(low[pos]+gap*fraction));
                 if(ratio<=128 || ratio>=256)continue;
@@ -56,8 +60,10 @@ struct Query {
                 for(auto point:inside) {
                     double along=(point.horizontal*cosine[pos]+point.vertical*sine[pos])/grid;
                     double cross=(point.vertical*cosine[pos]-point.horizontal*sine[pos])/grid;
-                    if(cross>0)right=min(right,(radius-along)/cross);
-                    if(cross<0)left=min(left,(along-radius)/cross);
+                    if(cross==0 || !std::isfinite(cross))continue;
+                    double limit=(radius-along)/std::abs(cross);
+                    if(!std::isfinite(limit))continue;
+                    if(cross>0)right=min(right,limit);else left=min(left,limit);
                 }
                 double gain=0,loss=0;
                 for(int dir:{-1,1}) {
@@ -66,20 +72,24 @@ struct Query {
                     int end=0;
                     for(int delta=1;delta<=count/4;++delta) {
                         int target=(pos+dir*delta+count)%count;
+                        if(sine[delta]==0 || low[target]<=0)continue;
                         double test=(radius/low[target]-cosine[delta])/sine[delta];
-                        if(test<inner_slope){inner_slope=test;end=delta;}
+                        if(std::isfinite(test) && test<inner_slope){inner_slope=test;end=delta;}
                     }
                     for(int delta=dir<0;delta<count/4;++delta) {
                         int target=(pos+dir*delta+count)%count;
                         double supp=cosine[delta]-slope*sine[delta];
-                        if(supp>0)loss+=max(0.,high[target]-radius/supp)*cost[target]/high[target];
+                        if(supp>0 && std::isfinite(supp) && high[target]>0)
+                            loss+=max(0.,high[target]-radius/supp)*cost[target]/high[target];
                         double edge=cosine[delta]+inner_slope*sine[delta];
-                        if(edge>0 && delta<end)
+                        if(edge>0 && std::isfinite(edge) && delta<end && low[target]>0)
                             gain+=max(0.,radius/edge-low[target])*weight[target]/low[target];
                     }
                 }
-                double score=gain*loss/(balance*gain+loss+1e-8);
-                if(score>best) {
+                double denominator=balance*gain+loss+1e-8;
+                if(!std::isfinite(denominator) || denominator<=0)continue;
+                double score=gain*loss/denominator;
+                if(std::isfinite(score) && score>best) {
                     choice={rays[pos].horizontal*ratio/128,rays[pos].vertical*ratio/128};
                     best=score;
                 }

@@ -1,4 +1,4 @@
-"""Independent exact checks for the angular identities in NEAR_BALL.md, no packages.
+"""Auxiliary ball variation tests, separate from the radial argument in main.tex, Section 8.
 
 The proof is analytic. These regression tests do not verify shape differentiation,
 Bessel values, or an unbounded family of parameters.

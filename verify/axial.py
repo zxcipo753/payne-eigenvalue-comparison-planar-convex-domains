@@ -4,7 +4,8 @@ An axisymmetric domain in R^d has angular factors on S^{d-2}. Write a
 degree-l mode as r^j v(X,r) Y_l with j=min(2,l). The radial measure for v
 becomes r^p, p=d-2+2j, and the scalar differential expression becomes the plane
 Laplacian plus p/r times the radial derivative, minus (l-j)(l+j+d-3)/r^2. The resulting strip
-forms (see STATE.md) require no evaluation on the rotation axis.
+forms require no evaluation on the rotation axis. This numerical exploration
+of the quotients in main.tex (1.1) is not a certificate.
 """
 from spectra import np,OUT,pi,save,row,harmonic_mult,ball
 from strip_lobes import interval,mesh

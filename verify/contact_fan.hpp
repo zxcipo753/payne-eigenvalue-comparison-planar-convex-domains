@@ -85,10 +85,15 @@ struct Fan {
             else {
                 for(int pivot=0;pivot<limit;++pivot) {
                     double value=matrix.value[pivot][pivot];
+                    if(!std::isfinite(value) || value==0)return -1;
                     if(value<0)++negative;
                     for(int row=pivot+1;row<stop;++row) {
                         double factor=matrix.value[pivot][row]/value;
-                        for(int col=row;col<stop;++col)matrix.value[row][col]-=factor*matrix.value[pivot][col];
+                        if(!std::isfinite(factor))return -1;
+                        for(int col=row;col<stop;++col) {
+                            matrix.value[row][col]-=factor*matrix.value[pivot][col];
+                            if(!std::isfinite(matrix.value[row][col]))return -1;
+                        }
                     }
                 }
             }
@@ -106,11 +111,14 @@ struct Fan {
         return negative;
     }
     int upper(const Polygon &shape,int left,int previous,int index) const {
+        if(left<=0)return previous;
         auto trial=sectors(shape,left/1000.);
         int low=0,high=previous;
         while(high>low+1) {
             int mid=(low+high)/2;
-            if(count(trial,mid/10000.)>index)high=mid;else low=mid;
+            int estimate=count(trial,mid/10000.);
+            if(estimate<0)return previous;
+            if(estimate>index)high=mid;else low=mid;
         }
         if(high>=previous)return previous;
         auto exact=sectors(shape,Box(left)/1000);

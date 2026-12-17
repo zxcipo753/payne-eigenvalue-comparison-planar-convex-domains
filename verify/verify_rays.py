@@ -1,4 +1,4 @@
-"""Exact checks of the finite sine interpolation in RAYS.md.
+"""Auxiliary sine interpolation tests, separate from the strip proof in main.tex, Section 3.
 
 Uses rational half-angle parameters. This checks the vertex signs and inertia
 recurrence, not the analytic packet limit or the geometric existence proof.

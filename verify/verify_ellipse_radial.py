@@ -114,7 +114,7 @@ def windows(p,n,sine,top):
     r=robin(right,p,eh,sine,roots(right))
     return l,r
 
-def covered(a,b,top,limit):
+def covered(a,b,top,limit,pairs):
     # Variables here are x = sinh(mu); for display/interval comparison
     # use x scaled by M/GRID. Positions along the a ray are j/a etc.
     lower=max(F(3*M,b),F(M,12*GRID),
@@ -124,6 +124,8 @@ def covered(a,b,top,limit):
     for n in range(0,limit+1):
         for sine in (False,True):
             if sine and not n:continue
+            pairs.add((a,n,sine,top))
+            pairs.add((b,n,sine,top))
             l=windows(a,n,sine,top)[0]
             r=windows(b,n,sine,top)[1]
             for x,y in zip(l,r):
@@ -136,14 +138,16 @@ def covered(a,b,top,limit):
         if end>=upper:return True,n
     return False,end
 
-def cover(verbose=False):
+def cover_slab(slab):
+    start,top=slab
+    pairs=set()
     rays=0; boxes=0;maxn=0
     def go(a,b,top):
         nonlocal rays,boxes,maxn
         rays+=1
         # Increase the number of modes only in the portions that need it.
-        limit=4 if a<5*GRID else 6 if a<8*GRID else 9 if a<14*GRID else 10
-        ok,last=covered(a,b,top,limit)
+        limit=4 if a<5*GRID else 6 if a<8*GRID else 9
+        ok,last=covered(a,b,top,limit,pairs)
         if ok:
             boxes+=1
             maxn=max(maxn,last)
@@ -152,17 +156,33 @@ def cover(verbose=False):
         m=(a+b)//2
         go(a,m,top)
         go(m,b,top)
-    for x,y,top in [(3,40,52),(40,50,27),(50,120,32)]:
-        for t in range(x,y):
-            go(t*GRID,(t+1)*GRID,top)
-            if verbose:print(t,top,boxes,rays,maxn,windows.cache_info(),flush=True)
-    return boxes,rays,maxn
+    go(start*GRID,(start+1)*GRID,top)
+    return boxes,rays,maxn,pairs
 
-def verify(verbose=False):
-    boxes,rays,maxn=cover(verbose)
-    print('PASS radial ellipse cover:',boxes,'closed T intervals,',rays,'attempts, modes through',maxn,'with',windows.cache_info().currsize,'pairs of polynomial integrations.')
+def verify(verbose=False,jobs=1):
+    slabs=[(start,top) for low,high,top in [(3,40,52),(40,50,27),(50,120,32)] for start in range(low,high)]
+    if jobs==1:
+        results=map(cover_slab,slabs)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            results=list(pool.map(cover_slab,slabs))
+    boxes=rays=maxn=0
+    pairs=set()
+    for slab,(accepted,attempts,mode,keys) in zip(slabs,results):
+        boxes+=accepted
+        rays+=attempts
+        maxn=max(maxn,mode)
+        pairs.update(keys)
+        if verbose:print(*slab,boxes,rays,maxn,len(pairs),flush=True)
+    assert (boxes,rays,maxn,len(pairs))==(635,1153,9,7232)
+    print('PASS radial ellipse cover:',boxes,'closed T intervals,',rays,'attempts, modes through',maxn,'with',len(pairs),'distinct pairs of polynomial integrations.')
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Use Python without -O')
-    import sys
-    verify('-v' in sys.argv)
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-v',action='store_true')
+    parser.add_argument('--jobs',type=int,default=1)
+    args=parser.parse_args()
+    verify(args.v,args.jobs)

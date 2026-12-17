@@ -1,7 +1,7 @@
-"""Exact rejection of a stronger comparison. See POINTED.md.
+"""Auxiliary tests of a stronger comparison than main.tex (1.2).
 
 Uses Python integers and fractions only. The continuous spectral conclusion also
-requires the basis and elementary operator bounds in the accompanying proof.
+requires separate basis and operator bounds not checked here.
 """
 from fractions import Fraction as F
 from functools import lru_cache

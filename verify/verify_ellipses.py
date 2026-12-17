@@ -1,4 +1,4 @@
-"""One-sided exact inertia bounds for the family in ELLIPSES.md.
+"""One-sided exact inertia bounds for main.tex, Sections 4 and 9.1, equation (4.1).
 All matrix comparisons are over integers, with Loewner-ordered rounding.
 """
 from fractions import Fraction as F
